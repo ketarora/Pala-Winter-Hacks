@@ -64,7 +64,9 @@ export function validate(output: { action_ids?: unknown; message_hi?: unknown },
 
 export function hourHi(iso: string | null): string {
   if (!iso) return '';
-  const h = Number(iso.slice(11, 13));
+  const s = iso.trim();
+  const h = Number(s.includes('T') ? s.slice(11, 13) : s.split(':')[0]);
+  if (Number.isNaN(h)) return '';
   if (h >= 18) return `रात ${h - 12} बजे`;
   if (h <= 5) return `रात ${h === 0 ? 12 : h} बजे`;
   return `सुबह ${h} बजे`;

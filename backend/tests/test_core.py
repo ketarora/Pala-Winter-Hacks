@@ -194,3 +194,10 @@ def test_hindcast_runs_offline_on_synthetic_series():
     res = hc.run(hrs, date(2026, 12, 2), date(2026, 12, 28))
     assert res["kind"] == "HINDCAST" and res["nights_assessed"] > 20
     assert all(set(v) == {"RED", "AMBER", "GREEN", "alerts"} for v in res["per_crop"].values())
+
+
+def test_hour_hi_accepts_both_iso_and_hhmm():
+    assert guard.hour_hi("2026-12-20T21:00") == "रात 9 बजे"
+    assert guard.hour_hi("21:00") == "रात 9 बजे"
+    assert guard.hour_hi("04:00") == "रात 4 बजे"
+    assert guard.hour_hi("07:00") == "सुबह 7 बजे"

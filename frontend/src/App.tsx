@@ -260,7 +260,7 @@ export default function App() {
     });
   };
 
-  const forecastSource: 'LIVE' | 'CACHED' = liveData?.data.forecast.source === 'LIVE' ? 'LIVE' : 'CACHED';
+  const forecastSource: 'LIVE' | 'CACHED' = liveNow?.forecast.source === 'LIVE' ? 'LIVE' : 'CACHED';
   const showInspector = Boolean(sel || (s.phoneOpen && s.advisory));
 
   return (

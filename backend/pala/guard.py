@@ -43,7 +43,13 @@ def validate(output: dict, allowed: set[str] | None = None) -> tuple[bool, list[
 def hour_hi(iso: str | None) -> str:
     if not iso:
         return ""
-    h = datetime.fromisoformat(iso).hour
+    s = str(iso).strip()
+    if "T" in s or " " in s:
+        h = datetime.fromisoformat(s).hour
+    elif ":" in s and s.split(":", 1)[0].isdigit():
+        h = int(s.split(":", 1)[0]) % 24
+    else:
+        return ""
     if h >= 18:
         return f"रात {h - 12} बजे"
     if h <= 5:
