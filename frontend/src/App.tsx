@@ -7,6 +7,7 @@ import {
   type Assessment, type Hour,
 } from './engine';
 import { offlineAdvisory } from './guard';
+import { API_ON, liveAdvisory } from './api';
 import { VillageScene, type SceneField } from './scene/Village';
 import { TopBar, Hud, Controls, FieldCard, UnderTheHood, PhoneSim, LiteMap } from './components/Ui';
 import type { FieldView } from './types';
@@ -117,12 +118,24 @@ export default function App() {
 
   const sendAdvisory = () => {
     if (!sel || sel.level === 'GREEN') return;
-    const adv = offlineAdvisory(
-      sel.field.farmer, sel.field.crop,
-      { level: sel.level, stage: sel.stage, first_risk_hour: sel.first_risk_hour },
-      sel.field.water, sel.field.canal_turn_tonight,
+    const view = sel;
+    const local = offlineAdvisory(
+      view.field.farmer, view.field.crop,
+      { level: view.level, stage: view.stage, first_risk_hour: view.first_risk_hour },
+      view.field.water, view.field.canal_turn_tonight,
     );
-    s.send(adv, sel.field.id, sel.field.house);
+    if (!API_ON) {
+      s.send(local, view.field.id, view.field.house);
+      return;
+    }
+    // Live path: Lambda -> Strands agent on Bedrock -> guard. If the API fails, the offline template is used.
+    liveAdvisory({
+      village_id: s.villageId, field_id: view.field.id,
+      assessment: { level: view.level, crop: view.field.crop, stage: view.stage, first_risk_hour: view.first_risk_hour },
+      field: { farmer: view.field.farmer, crop: view.field.crop, crop_hi: CROPS[view.field.crop].hi, water: view.field.water, canal_turn_tonight: view.field.canal_turn_tonight },
+    }).then((adv) => {
+      useStore.getState().send(adv ?? local, view.field.id, view.field.house);
+    });
   };
 
   return (

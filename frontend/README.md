@@ -16,13 +16,13 @@ __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=<preview-host> npm run dev
 
 ## What runs where (honest status)
 
-| Piece | In this front end | When the AWS backend is wired |
+| Piece | Offline (default build) | With `VITE_API_BASE` set |
 |---|---|---|
-| Forecast | `src/data/forecast.cache.json` — real Open-Meteo call saved 20 Dec 2026, 4:55 pm IST (`CACHED`) | `POST /api/assess` returns `LIVE` or `CACHED` |
+| Forecast | `src/data/forecast.cache.json` — real Open-Meteo call saved 20 Dec 2026, 4:55 pm IST (`CACHED`) | The UI still shows the saved forecast; `POST /api/assess` on Lambda returns `LIVE` or `CACHED` (for curl checks and the daily schedule) |
 | Frost engine | TypeScript port of `backend/pala/engine.py` (`src/engine.ts`), same formulas and thresholds | Same numbers computed on Lambda |
-| Actions + template + guard | TypeScript port of `actions.py` / `guard.py` (`src/guard.ts`) | `POST /api/advisory` → Strands agent → Python guard |
-| Voice | Browser `speechSynthesis` (hi-IN), labelled SIMULATED | `POST /api/voice` → Amazon Polly, MP3 base64 |
-| Alert state | Stateless demo (first alert for every non-green field) | DynamoDB `pala_alert_state` (20 h cooldown, escalation) |
+| Actions + template + guard | TypeScript port of `actions.py` / `guard.py` (`src/guard.ts`): fixed template | `POST /api/advisory` → Strands agent on Bedrock → Python guard; fixed template on any failure |
+| Voice | Browser `speechSynthesis` (hi-IN), labelled SIMULATED | `POST /api/voice` → Amazon Polly mp3, labelled LIVE; browser TTS stays as fallback |
+| Alert state | Stateless demo (first alert for every non-green field) | DynamoDB `pala_alert_state` in `/api/assess` (20 h cooldown, escalation) |
 | Time Machine | `src/data/hindcast.jan2006.json` — real ERA5 replay through the Python engine | same static file |
 | Farmers & fields | `SYNTHETIC` seed + deterministic expansion to 16 / 14 fields per village | same seed data |
 
@@ -43,6 +43,7 @@ All thresholds are PROVISIONAL (badge shown in the UI). No chemical name or dose
 ```
 src/engine.ts        frost engine port (canopy depression, stages, assessment, restraint rule)
 src/guard.ts         playbook, action selection, guard validation, Hindi template, guard self-test
+src/api.ts           live path: POST /api/advisory and /api/voice (only when VITE_API_BASE is set)
 src/data.ts          villages (SYNTHETIC), saved forecast, hindcast loader
 src/store.ts         zustand UI state
 src/scene/Village.tsx  3D village: sky, stars, moon, hills, trees, houses, hub, fields (custom shader),
@@ -55,8 +56,10 @@ public/logo.svg      Pala mark
 ## Connecting the AWS backend
 
 The step-by-step runbook is in [`../docs/DEPLOY_AWS.md`](../docs/DEPLOY_AWS.md). In short: deploy the
-API (`sam build && sam deploy`), build with `VITE_API_BASE=<api url>`, then switch `sendAdvisory` in
-`src/App.tsx` to `POST /api/advisory` and the play button to `POST /api/voice`. Keep the local path as
-fallback. Update the labels only when the real call happens: `LIVE` for a real call, `CACHED` for
-the saved fallback, `template_fallback` when the guard or a missing model used the fixed message.
-Then upload `dist/` to AWS Amplify Hosting.
+API (`sam build && sam deploy`), then build with `VITE_API_BASE=<api url> npm run build` and upload
+`dist/` to AWS Amplify Hosting. The live path is already implemented in `src/api.ts`:
+"Send advisory" posts to `/api/advisory` and the play button posts to `/api/voice`. Every call falls
+back to the offline template + browser voice on any error. Labels follow the real call: `LIVE` for
+Polly audio, "Strands agent on Amazon Bedrock (guard passed)" only when the API returns
+`source: agent`, and `template_fallback` when the guard blocked the agent message or the model was
+unavailable.

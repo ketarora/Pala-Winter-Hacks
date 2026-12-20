@@ -170,7 +170,7 @@ sequenceDiagram
 
 | Layer | Lives in | Job | Can it be wrong in a way that hurts? |
 |---|---|---|---|
-| Frost engine | `backend/pala/engine.py` | canopy estimate → level per field → `act_before` | yes, thresholds are provisional. It is plain, readable code with 20 tests, so a wrong number can be traced and fixed. |
+| Frost engine | `backend/pala/engine.py` | canopy estimate → level per field → `act_before` | yes, thresholds are provisional. It is plain, readable code with tests, so a wrong number can be traced and fixed. |
 | Action rules | `backend/pala/actions.py` | which actions are physically possible for this field tonight | no model involved |
 | Strands agent + Bedrock | one Lambda step | choose from the allowed action ids, phrase the Hindi message | yes, so the guard checks its output before anyone sees it |
 | Guard | `backend/pala/guard.py` | reject unknown ids, doses, units, chemical names, links | rule-based net, not a proof (see limits) |
@@ -183,7 +183,7 @@ Every number on screen carries its source. Nothing simulated is ever shown as li
 | Label | Meaning | Where it appears |
 |---|---|---|
 | `CACHED` | a real Open-Meteo call, saved to `data/forecast.cache.json` on 20 Dec 2026, 4:55 pm IST | tonight's forecast in the offline demo |
-| `LIVE` | a real API call made in this session | when `/api/assess` is wired to Lambda |
+| `LIVE` | a real API call made in this session | `/api/voice` (Polly), `/api/advisory` (agent message), badge when `/api/assess` answers on Lambda |
 | `SCENARIO` | a what-if the person created with the slider | cold slider, "Cold-wave what-if" preset |
 | `HINDCAST` | real ERA5 reanalysis replayed through the same engine | Time Machine (`data/hindcast.jan2006.json`) |
 | `SYNTHETIC` | demo farmers and fields | seed data, expanded deterministically to 16 / 14 fields per village |
@@ -199,13 +199,17 @@ Every number on screen carries its source. Nothing simulated is ever shown as li
 | Amazon Polly | Hindi voice note (`hi-IN`) | many farmers will listen, not read |
 | DynamoDB (`pala_alert_state`) | last level and last alert time per field | enforces the quiet rule across runs |
 | AWS Amplify Hosting | the 3D village | the live link judges open |
-| EventBridge (planned) | daily 16:00 IST trigger | Pala speaks first; nobody has to ask it |
+| EventBridge Scheduler | daily 16:00 IST trigger (`DailySchedule` in `template.yaml`) | Pala speaks first; nobody has to ask it |
 | Open-Meteo | hourly forecast + ERA5 archive | input data, no key required |
 
-**What runs where today (honest).** The engine, guard, actions and playbook are Python with tests.
-The 3D front end is complete and runs a TypeScript mirror of the engine on the saved forecast, so the
-demo works without cloud credentials. The Lambda handlers and SAM template are the next step and are
-specified in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
+**What runs where (honest).** The engine, guard, actions and playbook are Python, with tests. The three
+Lambda handlers are in `backend/handlers/` and the SAM template is `template.yaml`: DynamoDB alert state,
+Strands agent on Bedrock, Polly voice, and a daily 16:00 IST schedule. All of it is tested locally with
+mocked AWS calls. When the front end is built with `VITE_API_BASE`, "Send advisory" and the voice button
+call `/api/advisory` and `/api/voice` on Lambda; without it (or on any error) the app uses the fixed
+template and browser voice, labelled as such. The UI does not call `/api/assess` yet, so the forecast
+pill stays `CACHED` (the assess Lambda is there for curl checks and the daily schedule). Runbook:
+[docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
 
 ## Results
 
@@ -213,7 +217,7 @@ Measured on this repository — no hand-edited numbers.
 
 | Check | Command | Result |
 |---|---|---|
-| Engine + guard tests | `cd backend && python -m pytest` | **20 passed** in 0.20 s |
+| Engine, guard and handler tests | `cd backend && python -m pytest` | **37 passed** in 0.20 s |
 | Tonight, real forecast (both villages) | `data/forecast.cache.json` | min air 11.0 °C → all 16 Hisar fields GREEN → **0 alerts, 16 undisturbed** |
 | What-if −10 °C, clear and calm | cold-wave preset | **14 alerts, 2 undisturbed** (the two wheat-at-tillering fields stay GREEN) |
 | ERA5 replay, Nov 2005 – Feb 2006, Hisar (92 nights) | `python scripts/hindcast.py --preset jan2006 --out ../data/hindcast.jan2006.json` | mustard 4 alerts (AMBER ×4) · gram 4 (RED ×2, AMBER ×2) · potato 3 · wheat 0 — against 4 broadcast-style cold nights |
@@ -228,7 +232,7 @@ Full method and status: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) · [docs/FROST_
 ## Run it locally
 
 ```bash
-# engine, guard and playbook — 20 tests, no AWS account needed
+# engine, guard, playbook and Lambda handlers — 37 tests, no AWS account needed
 cd backend && python -m pytest
 
 # 3D night village
@@ -264,7 +268,7 @@ Step-by-step runbook, with commands, IAM, environment variables and Amplify: [do
 Short version:
 
 ```bash
-# backend (once handlers + template.yaml exist)
+# backend (handlers in backend/handlers/, template.yaml at the root)
 sam build && sam deploy --guided                       # stack: pala, region: ap-south-1
 
 # frontend
@@ -281,15 +285,22 @@ backend/
   pala/actions.py       which actions a field may receive tonight
   pala/crops.json       crop stages and thresholds (PROVISIONAL, editable)
   pala/playbook.json    the five allowed actions, Hindi lines, sources
+  pala/expand.py        deterministic 6+4 -> 16+14 field expansion (same as data.ts)
+  handlers/             assess.py · advisory.py · voice.py · common.py (Lambda)
+  requirements.txt      strands-agents (bundled by sam build)
   scripts/hindcast.py   replay past winters through the engine
-  tests/test_core.py    20 tests
+  tests/                37 tests: test_core.py (engine, guard), test_handlers.py (handlers, guard, Polly fallback)
+  data/                 copies of the three data files bundled into the Lambda
+template.yaml           SAM template: HTTP API, 3 Lambdas, DynamoDB, daily 16:00 IST schedule
 data/
   villages.seed.json    SYNTHETIC farmers and fields
+  villages.expanded.json  the 16 + 14 fields the UI and the API both use
   forecast.cache.json   real Open-Meteo call, 20 Dec 2026
   hindcast.jan2006.json 92 nights of ERA5 replayed
 frontend/
   src/engine.ts         TypeScript mirror of the engine
   src/guard.ts          playbook, actions, guard, template, self-test
+  src/api.ts            live path: POST /api/advisory and /api/voice (only when VITE_API_BASE is set)
   src/data.ts           villages, forecast, hindcast
   src/scene/Village.tsx 3D village: custom frost shader, sky, moon, mist, alert packet, camera
   src/components/Ui.tsx HUD, controls + ribbon, field card, phone sim, under-the-hood, lite map
@@ -316,7 +327,7 @@ docs/                   architecture, frost model, playbook and guardrails, deci
 | Weather data | grid cell (kilometres), not field-level; frost pockets and ridges not modelled |
 | Farmers and fields | synthetic demo data |
 | Delivery (SMS / WhatsApp / IVR) | simulated in the phone screen; real delivery needs consent and registration |
-| Voice | Amazon Polly when wired; the offline demo uses the browser's Hindi voice and says SIMULATED |
+| Voice | Amazon Polly (`hi-IN`) through `/api/voice` when `VITE_API_BASE` is set; browser Hindi voice offline, labelled SIMULATED |
 | Agent | allowed action ids only, guarded; no field trial |
 | Advice | general cold-wave practice, not a replacement for a KVK or agronomist; smoke must follow local burning rules |
 | Impact | unmeasured. Next step: a KVK pilot with station and canopy observations |

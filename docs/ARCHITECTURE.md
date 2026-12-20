@@ -17,7 +17,7 @@ flowchart LR
     ST["Strands agent"]
     BR["Amazon Bedrock"]
     POL["Amazon Polly<br/>hi-IN"]
-    EB["EventBridge<br/>16:00 IST daily (planned)"]
+    EB["EventBridge Scheduler<br/>16:00 IST daily"]
   end
 
   OM[("Open-Meteo forecast")]
@@ -111,7 +111,7 @@ sequenceDiagram
 | Amazon Polly | Hindi voice note | many farmers will listen, not read |
 | DynamoDB (`pala_alert_state`) | alert state per field: last level, last alert time | enforces the quiet rule across runs (20 h cooldown, escalation) |
 | AWS Amplify Hosting | the 3D village | the live link judges open |
-| EventBridge (planned) | daily 16:00 IST trigger | Pala speaks first; the farmer does not have to ask |
+| EventBridge Scheduler | daily 16:00 IST trigger (`DailySchedule`) | Pala speaks first; the farmer does not have to ask |
 | Open-Meteo | hourly forecast + ERA5 archive | external data, no key, replaced by IMD if available |
 
 ## Status today (honest)
@@ -119,12 +119,13 @@ sequenceDiagram
 | Layer | State in this repository |
 |---|---|
 | Frost engine, actions, guard | done and tested in Python — `20 passed` |
-| Front end (3D village, card, phone sim, guard test, Time Machine) | done; runs on a TypeScript mirror of the engine and a **saved** Open-Meteo forecast (`CACHED`) |
-| Lambda handlers + SAM template | **to build and deploy** — contract below is fixed; see `docs/DEPLOY_AWS.md` |
-| DynamoDB alert state | schema fixed (`field_id` key); wired when the assess Lambda is deployed |
-| Amplify Hosting | `npm run build` in `frontend/`, deploy `dist/` |
+| Front end (3D village, card, phone sim, guard test, Time Machine) | done; runs on a TypeScript mirror of the engine and a **saved** Open-Meteo forecast (`CACHED`). With `VITE_API_BASE` it calls `/api/advisory` and `/api/voice`; on any error it falls back to the template and browser voice |
+| Lambda handlers + SAM template | **written and tested locally** (`backend/handlers/`, `template.yaml`, 37 tests with mocked AWS calls); deploy with `docs/DEPLOY_AWS.md` |
+| DynamoDB alert state | created by `template.yaml`; read and written by the assess handler and the daily schedule |
+| Amplify Hosting | `VITE_API_BASE=<api url> npm run build` in `frontend/`, deploy `dist/` |
 
-Until the handlers are deployed the video/demo uses the offline path and says so on screen.
+When the API is not deployed (or `VITE_API_BASE` is not set) the app runs the offline path and says so on screen.
+The UI does not call `/api/assess` yet, so the forecast pill stays `CACHED` even on the live deploy.
 
 ## API contract (do not rename fields)
 
@@ -203,11 +204,14 @@ Allow the Amplify domain and `http://localhost:3000`.
 ## Repository map
 
 ```
-backend/pala/        engine.py · guard.py · actions.py · crops.json · playbook.json
+backend/pala/        engine.py · guard.py · actions.py · expand.py · crops.json · playbook.json
+backend/handlers/    common.py · assess.py · advisory.py · voice.py — AWS Lambda entry points
+backend/data/        copies of villages.seed.json · villages.expanded.json · forecast.cache.json bundled into Lambda
 backend/scripts/     hindcast.py — replay past winters through the same engine
-backend/tests/       test_core.py — 20 tests
-data/                villages.seed.json · forecast.cache.json · hindcast.jan2006.json
-frontend/src/        engine.ts · guard.ts · data.ts · store.ts · scene/Village.tsx · components/Ui.tsx
+backend/tests/       test_core.py · test_handlers.py — 37 tests
+template.yaml        SAM template: HTTP API, 3 Lambdas, DynamoDB, daily 16:00 IST schedule
+data/                villages.seed.json · villages.expanded.json · forecast.cache.json · hindcast.jan2006.json
+frontend/src/        engine.ts · guard.ts · api.ts · data.ts · store.ts · scene/Village.tsx · components/Ui.tsx
 frontend/src/data/   copies of the three data files for the Vite build
 brand/               logo-mark.svg · logo-lockup.svg · images/
 docs/                this file and the other design notes + screenshots

@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { VILLAGES, VILLAGE_MAP, HINDCAST, DATA_LABELS, type Forecast, type HindcastNight } from '../data';
 import { CROPS, MODEL, type Hour, type Level } from '../engine';
 import { PLAYBOOK, guardSelfTest, type Advisory } from '../guard';
+import { API_ON, liveVoice } from '../api';
 import { t } from '../i18n';
 import type { FieldView } from '../types';
 
@@ -341,19 +342,56 @@ function speakHindi(text: string, onEnd: () => void): boolean {
 export function PhoneSim({ advisory, view }: { advisory: Advisory; view: FieldView | null }) {
   const { setPhone, lang } = useStore();
   const [playing, setPlaying] = useState(false);
+  const [voice, setVoice] = useState<'idle' | 'polly' | 'browser'>('idle');
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const crop = view ? CROPS[view.field.crop] : null;
 
   useEffect(() => {
     setPlaying(false);
-    return () => { try { window.speechSynthesis?.cancel(); } catch { /* ignore */ } };
+    setVoice('idle');
+    return () => {
+      try { audioRef.current?.pause(); } catch { /* ignore */ }
+      audioRef.current = null;
+      try { window.speechSynthesis?.cancel(); } catch { /* ignore */ }
+    };
   }, [advisory.message_hi]);
 
-  const play = () => {
-    if (playing) { window.speechSynthesis?.cancel(); setPlaying(false); return; }
+  const play = async () => {
+    if (playing) {
+      try { audioRef.current?.pause(); } catch { /* ignore */ }
+      audioRef.current = null;
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+      return;
+    }
     setPlaying(true);
+    if (API_ON) {
+      // Live path: Lambda -> Amazon Polly (hi-IN). If Polly is unavailable, browser TTS speaks instead.
+      const v = await liveVoice(advisory.message_hi);
+      if (v) {
+        setVoice('polly');
+        const a = new Audio(`data:${v.mime || 'audio/mpeg'};base64,${v.audio_base64}`);
+        audioRef.current = a;
+        a.onended = () => setPlaying(false);
+        a.onerror = () => { setVoice('browser'); if (!speakHindi(advisory.message_hi, () => setPlaying(false))) setPlaying(false); };
+        try {
+          await a.play();
+          return;
+        } catch { /* autoplay blocked or decode error -> browser voice below */ }
+      }
+    }
+    setVoice('browser');
     const ok = speakHindi(advisory.message_hi, () => setPlaying(false));
     if (!ok) setTimeout(() => setPlaying(false), 1600);
   };
+  const srcLine = advisory.source === 'agent'
+    ? (API_ON ? 'Strands agent on Amazon Bedrock (guard passed)' : 'Strands agent (guard passed)')
+    : advisory.guard === 'blocked'
+      ? 'fixed template (agent message blocked by guard)'
+      : API_ON ? 'fixed template (Bedrock unavailable this time)' : 'fixed template (agent not wired in this offline demo)';
+  const voiceLine = voice === 'polly'
+    ? 'Amazon Polly, LIVE'
+    : API_ON ? 'browser TTS, SIMULATED (fallback when Polly is unavailable)' : 'browser TTS, SIMULATED (Amazon Polly when the API is wired)';
 
   return (
     <div className="phone" role="dialog" aria-label="Simulated phone">
@@ -379,7 +417,7 @@ export function PhoneSim({ advisory, view }: { advisory: Advisory; view: FieldVi
           </div>
         </div>
         <div className="phone-src muted small">
-          Source: {advisory.source === 'agent' ? 'Strands agent (guard passed)' : advisory.guard === 'blocked' ? 'fixed template (agent message blocked by guard)' : 'fixed template (agent not wired in this offline demo)'} · Guard: {advisory.guard} · Voice: browser TTS, SIMULATED (Amazon Polly when the API is wired)
+          Source: {srcLine} · Guard: {advisory.guard} · Voice: {voiceLine}
         </div>
       </div>
     </div>

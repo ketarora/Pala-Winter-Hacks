@@ -5,8 +5,12 @@ Cost guardrail: create a monthly budget alert of **$5** in Billing → Budgets *
 anything. Everything below fits inside the free tier for a hackathon.
 
 What is already in the repo: the frost engine, action rules, guard, playbook, tests, saved forecast,
-hindcast, and the full 3D front end. What you add here: three Lambda handlers, the SAM template,
-and the static hosting. The API contract is fixed in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+hindcast, the three Lambda handlers (`backend/handlers/`), the SAM template (`template.yaml`, which also
+creates the daily 16:00 IST schedule) and the front end that calls the API when built with
+`VITE_API_BASE`. What you add here: the AWS resources in your account, the static hosting and the
+model id. The API contract is fixed in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+
+The handlers are tested locally without an AWS account: `cd backend && python -m pytest` (37 tests).
 
 ---
 
@@ -69,9 +73,11 @@ aws polly synthesize-speech --engine neural --voice-id Kajal \
 
 ---
 
-## 4. Add the Lambda handlers
+## 4. The Lambda handlers (in the repo)
 
-Create `backend/handlers/` with three files. They are thin: the logic already lives in `backend/pala/`.
+`backend/handlers/` holds three thin handlers; the logic lives in `backend/pala/`. `backend/data/` holds
+the copies of the data files that `sam build` bundles into the Lambda (a test fails if they drift from
+`data/`). What each handler does:
 
 ```
 backend/
@@ -130,7 +136,12 @@ strands-agents
 
 ---
 
-## 5. Add `template.yaml` at the repo root
+## 5. `template.yaml` at the repo root (in the repo)
+
+The real template is the file at the repo root. Compared with the short sketch below it sets
+`ALERT_TABLE: !Ref AlertTable`, adds `DailySchedule` (EventBridge Scheduler, 16:00 IST) and its
+`SchedulerRole`, and takes `BedrockModelId` with the default `none` (no model = template fallback only).
+The sketch shows the moving parts:
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -307,8 +318,9 @@ sam deploy --parameter-overrides BedrockModelId=<id> AllowedOrigin=https://main.
 
 ### Wire the front end to the API
 
-Today `frontend/src/App.tsx` builds the advisory with the local template and plays the browser
-voice. To switch to the live path:
+This is already implemented in `frontend/src/api.ts` and used by `App.tsx` and the phone simulator when
+`VITE_API_BASE` is set at build time; on any error the app falls back to the offline path. For reference,
+the three calls are:
 
 1. `POST ${VITE_API_BASE}/api/advisory` in `sendAdvisory` → use the returned `action_ids`,
    `message_hi`, `source`, `guard`. Keep the local path as fallback and keep the label truthful
