@@ -110,7 +110,7 @@ sequenceDiagram
 | Strands Agents + Amazon Bedrock | pick actions from the playbook, write the Hindi message | the only LLM step, constrained by an allowlist and a guard |
 | Amazon Polly | Hindi voice note | many farmers will listen, not read |
 | DynamoDB (`pala_alert_state`) | alert state per field: last level, last alert time | enforces the quiet rule across runs (20 h cooldown, escalation) |
-| AWS Amplify Hosting | the 3D village | the live link judges open |
+| Static hosting (Render, or Amplify Hosting) | the 3D village | the live link judges open |
 | EventBridge Scheduler | daily 16:00 IST trigger (`DailySchedule`) | Pala speaks first; the farmer does not have to ask |
 | Open-Meteo | hourly forecast + ERA5 archive | external data, no key, replaced by IMD if available |
 
@@ -122,7 +122,7 @@ sequenceDiagram
 | Front end (3D village, inspector, phone sim, Guardrail Lab, Time Machine) | done; runs on a TypeScript mirror + saved forecast offline, or calls `/api/assess`, `/api/advisory`, and `/api/voice` when `VITE_API_BASE` is set |
 | Lambda handlers + SAM template | **written and tested locally** (`backend/handlers/`, `template.yaml`, 37 tests with mocked AWS calls); deploy with `docs/DEPLOY_AWS.md` |
 | DynamoDB alert state | created by `template.yaml`; read and written by the assess handler and the daily schedule |
-| Amplify Hosting | `VITE_API_BASE=<api url> npm run build` in `frontend/`, deploy `dist/` |
+| Static hosting | Render builds `frontend/` with `VITE_API_BASE=<api url>` and publishes `frontend/dist` (Amplify Hosting works too) |
 
 When the API is not deployed (or `VITE_API_BASE` is not set), or on any network error, the app runs the offline path and labels it (`CACHED`, `SIMULATED`).
 
@@ -193,12 +193,12 @@ request never writes to it.
   template; the guard story still runs. Label `template_fallback`.
 - Polly unavailable → pre-generate three MP3s once, label `CACHED`.
 - Open-Meteo unreachable → `data/forecast.cache.json`, label `CACHED`.
-- Amplify issues → any static host with a public URL, but Amplify is preferred for "built on AWS".
+- Host issues → any static host with a public URL (Render is the default runbook; AWS Amplify Hosting also works).
 - 3D too heavy or WebGL missing → `?lite=1` 2D map (also automatic below 18 fps).
 
 ## CORS
 
-Allow the Amplify domain and `http://localhost:3000`.
+Allow the live front-end origin (the Render URL) and `http://localhost:3000` through the `AllowedOrigin` stack parameter.
 
 ## Repository map
 

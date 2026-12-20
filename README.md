@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Winter Hacks 2026</b> · WeMakeDevs × AWS Builder Center · Team Homosapiens<br/>
-  <b>Live demo:</b> <i>Amplify link goes here after deploy</i> · <b>Demo video (≤ 3 min):</b> <i>YouTube link goes here</i><br/>
+  <b>Live demo:</b> <i>link goes here after deploy</i> · <b>Demo video (≤ 3 min):</b> <i>YouTube link goes here</i><br/>
   37 tests passing (engine, guard &amp; Lambda handlers) · TypeScript strict · builds clean
 </p>
 
@@ -72,7 +72,7 @@ Also in the live app: press **Play night** (`Space`) or scrub the canopy envelop
 ```mermaid
 flowchart LR
   subgraph Phone["Village coordinator / farmer"]
-    UI["3D night village<br/>Amplify Hosting"]
+    UI["3D night village<br/>static host (Render)"]
   end
 
   subgraph AWS["AWS · ap-south-1"]
@@ -196,7 +196,7 @@ Every number on screen carries its source. Nothing simulated is ever shown as li
 | Strands Agents + Amazon Bedrock | picks actions from the playbook and writes the Hindi message | the only LLM step; constrained by an allowlist, then guarded |
 | Amazon Polly | Hindi voice note (`hi-IN`) | many farmers will listen, not read |
 | DynamoDB (`pala_alert_state`) | last level and last alert time per field | enforces the quiet rule across runs |
-| AWS Amplify Hosting | the 3D village | the live link judges open |
+| Static hosting (Render, or Amplify Hosting) | the 3D village | the live link judges open |
 | EventBridge Scheduler | daily 16:00 IST trigger (`DailySchedule` in `template.yaml`) | Pala speaks first; nobody has to ask it |
 | Open-Meteo | hourly forecast + ERA5 archive | input data, no key required |
 
@@ -261,17 +261,21 @@ If a preview proxy fronts the dev server, allow its hostname for that process on
 
 ## Deploy on AWS
 
-Step-by-step runbook, with commands, IAM, environment variables and Amplify: [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
+Step-by-step runbook for the AWS backend and the Render front end: [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
 
 Short version:
 
 ```bash
-# backend (handlers in backend/handlers/, template.yaml at the root)
+# 1. backend (handlers in backend/handlers/, template.yaml at the root)
 sam build && sam deploy --guided                       # stack: pala, region: ap-south-1
 
-# frontend
-cd frontend && VITE_API_BASE=https://<api-id>.execute-api.ap-south-1.amazonaws.com npm run build
-# upload frontend/dist to AWS Amplify Hosting
+# 2. front end on Render (static site from this repo)
+#    build command:     cd frontend && npm ci && npm run build
+#    publish directory: frontend/dist
+#    env var:           VITE_API_BASE = https://<api-id>.execute-api.ap-south-1.amazonaws.com
+
+# 3. allow the Render URL in CORS, then redeploy
+sam deploy --parameter-overrides BedrockModelId=<id-or-none> AllowedOrigin=https://<your-site>.onrender.com
 ```
 
 ## Project layout

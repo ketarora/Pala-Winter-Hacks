@@ -56,8 +56,10 @@ public/logo.svg      Pala mark
 ## Connecting the AWS backend
 
 The step-by-step runbook is in [`../docs/DEPLOY_AWS.md`](../docs/DEPLOY_AWS.md). In short: deploy the
-API (`sam build && sam deploy`), then build with `VITE_API_BASE=<api url> npm run build` and upload
-`dist/` to AWS Amplify Hosting. The live path is already implemented in `src/api.ts`:
+API (`sam build && sam deploy`), then host `frontend/` on Render as a static site with
+`VITE_API_BASE=<api url>` set at build time (publish directory `frontend/dist`), or build locally
+with `VITE_API_BASE=<api url> npm run build` and upload `dist/` to AWS Amplify Hosting. Add the live
+site URL to the `AllowedOrigin` stack parameter. The live path is already implemented in `src/api.ts`:
 "Send advisory" posts to `/api/advisory` and the play button posts to `/api/voice`. Every call falls
 back to the offline template + browser voice on any error. Labels follow the real call: `LIVE` for
 Polly audio, "Strands agent on Amazon Bedrock (guard passed)" only when the API returns
