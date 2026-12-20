@@ -6,8 +6,8 @@
 
 <p align="center">
   <b>Winter Hacks 2026</b> · WeMakeDevs × AWS Builder Center · Team Homosapiens<br/>
-  <b>Live demo:</b> <i>link goes here after deploy</i> · <b>Demo video (≤ 3 min):</b> <i>YouTube link goes here</i><br/>
-  37 tests passing (engine, guard &amp; Lambda handlers) · TypeScript strict · builds clean
+  <b>Live demo:</b> <a href="https://pala-winter-hacks.onrender.com">https://pala-winter-hacks.onrender.com</a> · <b>Demo video:</b> <a href="https://youtu.be/ZlNeev-rVcI">https://youtu.be/ZlNeev-rVcI</a><br/>
+  38 tests passing (engine, guard &amp; Lambda handlers) · TypeScript strict · builds clean
 </p>
 
 ![A frost-covered mustard field at first light](brand/images/hero-cover.jpg)
@@ -215,7 +215,7 @@ Measured on this repository — no hand-edited numbers.
 
 | Check | Command | Result |
 |---|---|---|
-| Engine, guard and handler tests | `cd backend && python -m pytest` | **37 passed** in 0.20 s |
+| Engine, guard and handler tests | `cd backend && python -m pytest` | **38 passed** in 0.30 s |
 | Tonight, real forecast (both villages) | `data/forecast.cache.json` | min air 11.0 °C → all 16 Hisar fields GREEN → **0 alerts, 16 undisturbed** |
 | What-if −10 °C, clear and calm | cold-wave preset | **14 alerts, 2 undisturbed** (the two wheat-at-tillering fields stay GREEN) |
 | ERA5 replay, Nov 2005 – Feb 2006, Hisar (92 nights) | `python scripts/hindcast.py --preset jan2006 --out ../data/hindcast.jan2006.json` | mustard 4 alerts (AMBER ×4) · gram 4 (RED ×2, AMBER ×2) · potato 3 · wheat 0 — against 4 broadcast-style cold nights |
@@ -230,7 +230,7 @@ Full method and status: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) · [docs/FROST_
 ## Run it locally
 
 ```bash
-# engine, guard, playbook and Lambda handlers — 37 tests, no AWS account needed
+# engine, guard, playbook and Lambda handlers — 38 tests, no AWS account needed
 cd backend && python -m pytest
 
 # 3D night village
@@ -291,7 +291,7 @@ backend/
   handlers/             assess.py · advisory.py · voice.py · common.py (Lambda)
   requirements.txt      strands-agents (bundled by sam build)
   scripts/hindcast.py   replay past winters through the engine
-  tests/                37 tests: test_core.py (engine, guard), test_handlers.py (handlers, guard, Polly fallback)
+  tests/                38 tests: test_core.py (engine, guard), test_handlers.py (handlers, guard, Polly fallback)
   data/                 copies of the three data files bundled into the Lambda
 template.yaml           SAM template: HTTP API, 3 Lambdas, DynamoDB, daily 16:00 IST schedule
 data/
