@@ -1,0 +1,31 @@
+{
+  "_note": "The agent may ONLY choose from these ids. Hindi text is fixed here, not generated. Verify every line with a Krishi Vigyan Kendra / state agri university before real use.",
+  "actions": {
+    "evening_light_irrigation": {
+      "hi": "शाम को खेत में हल्की सिंचाई करें।",
+      "en": "Give a light irrigation in the evening.",
+      "source": "IMD cold wave advisory (mausam.imd.gov.in/mumbai/mcdata/eng_cwave.pdf); IMD press release 2022-01-01",
+      "needs_water": true
+    },
+    "cover_young_plants": {
+      "hi": "छोटे पौधों और नर्सरी को पुआल, बोरी या पॉलिथीन से ढकें।",
+      "en": "Cover young plants and nursery beds with straw, gunny bags or polythene.",
+      "source": "IMD cold wave advisory (agriculture dos and don'ts)"
+    },
+    "light_smoke_on_bunds": {
+      "hi": "रात में मेड़ पर सूखे पत्तों या खरपतवार से हल्का धुआँ करें। पराली न जलाएँ और स्थानीय नियम मानें।",
+      "en": "Make light smoke on field bunds with dry leaves or weeds. Do not burn crop residue; follow local rules.",
+      "source": "ICAR-CRIDA NAAS bulletin 13 Jan 2023; Lok Sabha answer 20.02.2006 (smoke screens). CHECK local burning rules."
+    },
+    "shelter_cattle": {
+      "hi": "पशुओं को रात में बंद शेड में रखें और सूखा बिछावन दें।",
+      "en": "Keep cattle in a closed shed at night with dry bedding.",
+      "source": "IMD press release 2021-12-30 (livestock advice)"
+    },
+    "ask_kvk_for_sprays": {
+      "hi": "किसी भी छिड़काव या दवा के लिए अपने कृषि विज्ञान केंद्र (KVK) से सलाह लें।",
+      "en": "For any spray or chemical, ask your Krishi Vigyan Kendra (KVK).",
+      "source": "Safety rule: the system never states chemical names or doses."
+    }
+  }
+}

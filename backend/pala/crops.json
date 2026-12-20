@@ -1,0 +1,29 @@
+{
+  "_status": "PROVISIONAL. Every threshold below is a placeholder to be replaced with a cited ICAR / IMD / state agricultural university value. Until replaced the UI must show 'provisional thresholds'.",
+  "model": {
+    "max_depression_c": 3.0,
+    "wind_mixing_kmh": 15.0,
+    "rh_ref": 90.0,
+    "rh_span": 50.0,
+    "action_lead_hours": 3,
+    "earliest_action_hour": 15
+  },
+  "crops": {
+    "mustard": {"hi": "सरसों", "stages": [
+      {"name": "seedling",   "to_das": 25,  "watch_c": 1.0, "danger_c": -1.5, "sensitivity": "medium"},
+      {"name": "vegetative", "to_das": 50,  "watch_c": 0.5, "danger_c": -2.0, "sensitivity": "medium"},
+      {"name": "flowering",  "to_das": 85,  "watch_c": 3.0, "danger_c": 0.5,  "sensitivity": "high"},
+      {"name": "podding",    "to_das": 130, "watch_c": 2.5, "danger_c": 0.0,  "sensitivity": "high"}]},
+    "potato": {"hi": "आलू", "stages": [
+      {"name": "vegetative",    "to_das": 45,  "watch_c": 2.5, "danger_c": 0.0,  "sensitivity": "high"},
+      {"name": "tuber_bulking", "to_das": 100, "watch_c": 2.0, "danger_c": -0.5, "sensitivity": "medium_high"}]},
+    "gram": {"hi": "चना", "stages": [
+      {"name": "vegetative", "to_das": 45,  "watch_c": 1.0, "danger_c": -1.0, "sensitivity": "medium"},
+      {"name": "flowering",  "to_das": 90,  "watch_c": 3.0, "danger_c": 1.0,  "sensitivity": "high"},
+      {"name": "podding",    "to_das": 130, "watch_c": 2.5, "danger_c": 0.5,  "sensitivity": "high"}]},
+    "wheat": {"hi": "गेहूँ", "stages": [
+      {"name": "tillering", "to_das": 80,  "watch_c": -1.0, "danger_c": -3.5, "sensitivity": "low"},
+      {"name": "heading",   "to_das": 110, "watch_c": 2.0,  "danger_c": 0.0,  "sensitivity": "high"},
+      {"name": "grain_fill","to_das": 150, "watch_c": 1.5,  "danger_c": -0.5, "sensitivity": "high"}]}
+  }
+}

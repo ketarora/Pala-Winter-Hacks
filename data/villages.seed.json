@@ -1,0 +1,104 @@
+{
+  "_note": "SYNTHETIC farmers and fields for the demo. Weather is fetched live per village point. Label this clearly in the UI. `water` = tubewell|canal|rainfed; `canal_turn_tonight` only matters for canal. Replace with what real farmers say if you do the interview.",
+  "villages": [
+    {
+      "id": "v-hisar",
+      "name_hi": "गाँव डेमो-1",
+      "name_en": "Demo Village 1 (Hisar belt, Haryana)",
+      "lat": 29.15,
+      "lon": 75.72,
+      "fields": [
+        {
+          "id": "f01",
+          "farmer": "रामलाल",
+          "crop": "mustard",
+          "sowing_date": "2026-10-30",
+          "water": "tubewell",
+          "canal_turn_tonight": null
+        },
+        {
+          "id": "f02",
+          "farmer": "सुनीता",
+          "crop": "mustard",
+          "sowing_date": "2026-11-10",
+          "water": "canal",
+          "canal_turn_tonight": true
+        },
+        {
+          "id": "f03",
+          "farmer": "बलवीर",
+          "crop": "wheat",
+          "sowing_date": "2026-11-20",
+          "water": "tubewell",
+          "canal_turn_tonight": null
+        },
+        {
+          "id": "f04",
+          "farmer": "कमला",
+          "crop": "gram",
+          "sowing_date": "2026-10-25",
+          "water": "rainfed",
+          "canal_turn_tonight": null
+        },
+        {
+          "id": "f05",
+          "farmer": "मोहन",
+          "crop": "potato",
+          "sowing_date": "2026-11-05",
+          "water": "tubewell",
+          "canal_turn_tonight": null
+        },
+        {
+          "id": "f06",
+          "farmer": "गीता",
+          "crop": "wheat",
+          "sowing_date": "2026-11-25",
+          "water": "canal",
+          "canal_turn_tonight": false
+        }
+      ]
+    },
+    {
+      "id": "v-ganganagar",
+      "name_hi": "गाँव डेमो-2",
+      "name_en": "Demo Village 2 (Sri Ganganagar belt, Rajasthan)",
+      "lat": 29.92,
+      "lon": 73.88,
+      "fields": [
+        {
+          "id": "g01",
+          "farmer": "हरपाल",
+          "crop": "mustard",
+          "sowing_date": "2026-10-20",
+          "water": "canal",
+          "canal_turn_tonight": false
+        },
+        {
+          "id": "g02",
+          "farmer": "जसवीर",
+          "crop": "wheat",
+          "sowing_date": "2026-11-15",
+          "water": "canal",
+          "canal_turn_tonight": true
+        },
+        {
+          "id": "g03",
+          "farmer": "पूजा",
+          "crop": "gram",
+          "sowing_date": "2026-11-01",
+          "water": "rainfed",
+          "canal_turn_tonight": null
+        },
+        {
+          "id": "g04",
+          "farmer": "देवी",
+          "crop": "mustard",
+          "sowing_date": "2026-11-12",
+          "water": "tubewell",
+          "canal_turn_tonight": null
+        }
+      ]
+    }
+  ],
+  "_ui_note": "The 3D village clones these field templates deterministically (seeded RNG, varied crops and sowing dates) to 16 fields for Hisar and 14 for Ganganagar. All clones are SYNTHETIC."
+}
