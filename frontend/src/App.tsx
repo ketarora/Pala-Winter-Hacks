@@ -50,7 +50,8 @@ export default function App() {
   const [liteLocal, setLiteLocal] = useState(() => new URLSearchParams(location.search).get('lite') === '1' || location.hash.includes('lite') || !hasWebGL());
   const lite = liteLocal || s.lite;
 
-  const [liveData, setLiveData] = useState<LiveAssessResponse | null>(null);
+  const [liveData, setLiveData] = useState<{ key: string; data: LiveAssessResponse } | null>(null);
+  const liveKey = `${s.villageId}|${s.deltaC}|${s.clearCalm}`;
   const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -71,9 +72,10 @@ export default function App() {
       return;
     }
     let cancelled = false;
+    const key = `${s.villageId}|${s.deltaC}|${s.clearCalm}`;
     const timer = setTimeout(() => {
       liveAssess(s.villageId, { delta_c: s.deltaC, clear_calm: s.clearCalm }).then((res) => {
-        if (!cancelled && res && res.village_id === s.villageId) setLiveData(res);
+        if (!cancelled && res && res.village_id === s.villageId) setLiveData({ key, data: res });
       });
     }, 240);
     return () => {
@@ -96,13 +98,15 @@ export default function App() {
     return () => clearInterval(id);
   }, [s.playingNight, s.mode]);
 
-  /* Tonight: local deterministic engine for instant 60fps interaction, seamlessly upgraded when liveAssess responds */
+  /* Tonight: local deterministic engine for instant 60fps interaction, seamlessly upgraded when liveAssess responds.
+     A live response is used only for the village + scenario that asked for it, so stale levels never show. */
+  const liveNow = liveData && liveData.key === liveKey ? liveData.data : null;
   const tonight = useMemo(() => {
     const base = nightWindow(fc.hours, fc.nightDate);
     const hours: Hour[] = s.deltaC !== 0 || s.clearCalm ? applyScenario(base, s.deltaC, s.clearCalm) : base;
     const nowIso = `${fc.nightDate}T16:00`;
-    const liveMap = liveData
-      ? new Map(liveData.fields.map((item) => [item.field_id, item]))
+    const liveMap = liveNow
+      ? new Map(liveNow.fields.map((item) => [item.field_id, item]))
       : null;
     const views = village.fields.map((f) => {
       const liveItem = liveMap?.get(f.id);
@@ -112,7 +116,7 @@ export default function App() {
       return toView(f, assessField(f.crop, f.sowing_date, fc.nightDate, hours, nowIso));
     });
     return { hours, views };
-  }, [village, fc, s.deltaC, s.clearCalm, liveData]);
+  }, [village, fc, s.deltaC, s.clearCalm, liveNow]);
 
   /* Time Machine: real ERA5 reanalysis night replayed through the same thresholds. */
   const tmNight = useMemo(() => HINDCAST.nights.find((n) => n.date === s.tmDate) ?? HINDCAST.nights[0], [s.tmDate]);
@@ -256,7 +260,7 @@ export default function App() {
     });
   };
 
-  const forecastSource: 'LIVE' | 'CACHED' = liveData?.forecast.source === 'LIVE' ? 'LIVE' : 'CACHED';
+  const forecastSource: 'LIVE' | 'CACHED' = liveData?.data.forecast.source === 'LIVE' ? 'LIVE' : 'CACHED';
   const showInspector = Boolean(sel || (s.phoneOpen && s.advisory));
 
   return (
