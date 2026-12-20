@@ -1,9 +1,10 @@
 /**
  * Optional live path to the AWS backend (API Gateway HTTP API -> Lambda).
  * Set VITE_API_BASE at build time (for example https://abc123.execute-api.ap-south-1.amazonaws.com).
- * When it is not set the app runs offline: fixed template + browser TTS, labelled SIMULATED.
- * Every call falls back to the offline path on error, so the demo never breaks.
+ * When it is not set the app runs offline: deterministic TS engine + fixed template + browser TTS (labelled CACHED/SIMULATED).
+ * Every call falls back cleanly to the offline path on error, so the demo never breaks.
  */
+import type { Assessment } from './engine';
 import type { Advisory } from './guard';
 
 const RAW = (((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE) ?? '').trim().replace(/\/+$/, '');
@@ -29,6 +30,47 @@ async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<
   } finally {
     clearTimeout(timer);
   }
+}
+
+export interface LiveAssessResponse {
+  village_id: string;
+  forecast: {
+    source: 'LIVE' | 'CACHED';
+    fetched_at: string;
+    lat: number;
+    lon: number;
+    night_date: string;
+    night_start: string;
+    night_end: string;
+  };
+  scenario_applied: boolean;
+  provisional_thresholds: boolean;
+  fields: {
+    field_id: string;
+    assessment: Assessment;
+    alert: { send: boolean; why: string };
+  }[];
+  summary: {
+    red: number;
+    amber: number;
+    green: number;
+    alerts_to_send: number;
+    left_undisturbed: number;
+  };
+}
+
+/** POST /api/assess -> live Open-Meteo + Python frost engine + DynamoDB restraint state. null = use local offline mirror. */
+export async function liveAssess(
+  village_id: string,
+  scenario?: { delta_c: number; clear_calm: boolean },
+): Promise<LiveAssessResponse | null> {
+  const payload: Record<string, unknown> = { village_id };
+  if (scenario && (scenario.delta_c !== 0 || scenario.clear_calm)) {
+    payload.scenario = scenario;
+  }
+  const d = await post<LiveAssessResponse>('/api/assess', payload, 8000);
+  if (!d || !Array.isArray(d.fields) || !d.forecast) return null;
+  return d;
 }
 
 export interface AdvisoryRequest {

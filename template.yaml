@@ -98,7 +98,7 @@ Resources:
       Name: pala-daily-1600-ist
       Description: Pala speaks first - assess every village daily at 16:00 IST and commit alert state
       FlexibleTimeWindow: { Mode: OFF }
-      ScheduleExpression: cron(30 10 * * ? *)
+      ScheduleExpression: cron(0 16 * * ? *)
       ScheduleExpressionTimezone: Asia/Kolkata
       Target:
         Arn: !GetAtt AssessFunction.Arn

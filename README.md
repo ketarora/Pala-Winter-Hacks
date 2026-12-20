@@ -7,7 +7,7 @@
 <p align="center">
   <b>Winter Hacks 2026</b> · WeMakeDevs × AWS Builder Center · Team Homosapiens<br/>
   <b>Live demo:</b> <i>Amplify link goes here after deploy</i> · <b>Demo video (≤ 3 min):</b> <i>YouTube link goes here</i><br/>
-  20 engine tests passing · TypeScript strict · builds clean
+  37 tests passing (engine, guard &amp; Lambda handlers) · TypeScript strict · builds clean
 </p>
 
 ![A frost-covered mustard field at first light](brand/images/hero-cover.jpg)
@@ -65,9 +65,7 @@ event. It is context, not a claim about Pala.)*
 </tr>
 </table>
 
-Also in the live app: scrub the night ribbon (6 pm → 8 am) and watch frost grow hour by hour; drag
-the cold slider; press **Under the hood → Test the guard**; press keys `1` `2` `3` for camera
-presets; open `?lite=1` for the 2D map.
+Also in the live app: press **Play night** (`Space`) or scrub the canopy envelope chart (6 pm → 8 am) to watch frost grow hour by hour; trigger **Cold wave (−10°C)** or **Next at-risk field →**; open **Engine & Guard → Guardrail Lab** to test adversarial payloads live; switch **3D Village / 2D Grid** right in the header (or `?lite=1`); press `1` `2` `3` for camera presets.
 
 ## How it works
 
@@ -205,11 +203,11 @@ Every number on screen carries its source. Nothing simulated is ever shown as li
 **What runs where (honest).** The engine, guard, actions and playbook are Python, with tests. The three
 Lambda handlers are in `backend/handlers/` and the SAM template is `template.yaml`: DynamoDB alert state,
 Strands agent on Bedrock, Polly voice, and a daily 16:00 IST schedule. All of it is tested locally with
-mocked AWS calls. When the front end is built with `VITE_API_BASE`, "Send advisory" and the voice button
-call `/api/advisory` and `/api/voice` on Lambda; without it (or on any error) the app uses the fixed
-template and browser voice, labelled as such. The UI does not call `/api/assess` yet, so the forecast
-pill stays `CACHED` (the assess Lambda is there for curl checks and the daily schedule). Runbook:
-[docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
+mocked AWS calls. When the front end is built with `VITE_API_BASE`, it calls `/api/assess` for live
+Open-Meteo forecasts and DynamoDB restraint state, `/api/advisory` for Strands + Bedrock phrasing, and
+`/api/voice` for Amazon Polly audio; without `VITE_API_BASE` (or on any network/API error), the app falls
+back seamlessly to the local TypeScript mirror, saved Open-Meteo cache (`CACHED`), fixed Hindi template,
+and browser Hindi voice (`SIMULATED`). Runbook: [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md).
 
 ## Results
 
@@ -253,13 +251,13 @@ If a preview proxy fronts the dev server, allow its hostname for that process on
 
 | Input | What happens |
 |---|---|
-| Click / tap a field | field card: verdict, canopy estimate, thresholds, risk start, reasons |
-| Night ribbon, or `←` `→` | scrub 18:00 → 08:00; frost grows per field, the moon crosses the sky, stars turn and the horizon warms at dusk and dawn |
-| Cold slider (−12…+2 °C), "Clear & calm night", "Cold-wave what-if" | re-assess every field as a SCENARIO |
-| Send advisory | Hindi message → phone simulator + voice + packet animation to the farmer's house |
-| Under the hood → Test the guard | feeds a dose-containing message through the guard; shows the block and the template |
-| Time machine | pick any ERA5 night from the Jan 2006 season |
-| `1` `2` `3` | camera presets: overview, low angle across the frost, close on the fields |
+| Click / tap a field (or **Next at-risk field →**) | smoothly focuses camera and opens the Field Dossier (canopy vs Watch/Danger gauge, timing, reasons) |
+| **Play night** (`Space`), chart click, or `←` `→` | sweeps 18:00 → 08:00; crops frost over, moon arcs across the sky, stars rotate and horizon shifts dusk → dawn |
+| Temp offset (`−12…+2 °C`), **Clear & calm night**, **Cold wave (−10°C)** | re-assesses every field as a labelled `SCENARIO` |
+| **Dispatch Hindi advisory →** | Hindi WhatsApp/IVR voice card + Polly/TTS playback + 3D signal beam, porch beacon, and bund smoke |
+| **Engine & Guard → Guardrail Lab** | test preset chemical/dose attacks or custom strings live against the deterministic guard |
+| **Time machine** | 92-night ERA5 severity barcode (Nov 2005 – Feb 2006) with quick jumps to the Jan 2006 cold wave |
+| **3D Village / 2D Grid**, **Plot tags**, `1` `2` `3` | toggle 3D/2D map, spatial crop tags, and camera presets |
 
 ## Deploy on AWS
 
@@ -300,10 +298,10 @@ data/
 frontend/
   src/engine.ts         TypeScript mirror of the engine
   src/guard.ts          playbook, actions, guard, template, self-test
-  src/api.ts            live path: POST /api/advisory and /api/voice (only when VITE_API_BASE is set)
+  src/api.ts            live AWS path: POST /api/assess, /api/advisory, and /api/voice (when VITE_API_BASE is set)
   src/data.ts           villages, forecast, hindcast
-  src/scene/Village.tsx 3D village: custom frost shader, sky, moon, mist, alert packet, camera
-  src/components/Ui.tsx HUD, controls + ribbon, field card, phone sim, under-the-hood, lite map
+  src/scene/Village.tsx 3D village: instanced crops, frost shader, irrigation canal, bunds, pins, camera rig
+  src/components/Ui.tsx observatory top bar, HUD, canopy chart, 92-night barcode, inspector rail, phone card, Guardrail Lab
 brand/                  logo, lockup, three photos
 docs/                   architecture, frost model, playbook and guardrails, decisions, model card, limits, screenshots
 ```
@@ -334,19 +332,26 @@ docs/                   architecture, frost model, playbook and guardrails, deci
 
 More in [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 
-## Built with AI, and what is ours
+## Responsible use and data
 
-We used AI coding tools (Claude, and Freebuff for the 3D front end, brand and review). The rule in
-this repo is that AI output is labelled, tested or guarded — never presented as fact.
+- **Synthetic demo data.** No real farmer names, phone numbers, or personal locations are stored in this repository.
+- **Real deployment requires consent.** Before messaging any farmer in production: explicit opt-in, an opt-out mechanism in every message, minimal data fields (`village`, `crop`, `sowing date`, `water access`), compliance with India's Digital Personal Data Protection (DPDP) Act, and formal SMS/WhatsApp sender registration.
+- **Not a substitute for agronomists.** Pala provides general cold-wave preventive practices; any spray or chemical question is redirected to the nearest Krishi Vigyan Kendra (KVK).
+- **Clean-air compliance.** Light bund smoke guidance explicitly prohibits crop-residue burning and defers to local air-quality rules.
+- **Voice-first accessibility.** Spoken Hindi is treated as a primary interface so non-literate farmers can act on alerts directly.
 
-| AI-assisted | Ours |
-|---|---|
-| first drafts of docs and boilerplate | the problem choice, the frost model and its rules, every safety decision in `docs/DECISIONS.md` |
-| 3D scene and UI scaffolding | the demo flow, the truth labels, what gets shown and what stays hidden (doses, chemicals) |
-| first drafts of tests | running the hindcast and tests, reading the numbers, keeping the provisional badge on screen |
+## Team and license
 
-## Team
+**Team Homosapiens** — Winter Hacks 2026 (17–20 December 2026).
 
-Team Homosapiens — Ketan Arora · Prachi · Winter Hacks 2026, 17–20 December 2026.
+| Member | Institution | Role |
+|---|---|---|
+| **Ketan Arora** | IIIT Kota | Lead engineer — frost engine, deterministic safety guardrails, backend Lambdas & AWS SAM pipeline, 3D scene & frontend UI |
+| **Prachi** | NSUT | Product testing, farmer user flow & UX feedback |
+| **Deepali Kumari** | IIT Patna | Agronomy references, playbook verification & documentation |
+
+**License:** [MIT License](LICENSE)
+
+**Acknowledgements:** IMD and ICAR for public agricultural advisories, Open-Meteo for open forecast and ERA5 reanalysis APIs, and WeMakeDevs × AWS Builder Center for hosting Winter Hacks 2026.
 
 <p align="center"><img src="brand/logo-mark.svg" alt="" width="56"></p>

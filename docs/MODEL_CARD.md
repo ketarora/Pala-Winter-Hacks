@@ -10,7 +10,7 @@ Forecast (air temp, humidity, cloud, wind) → heuristic canopy-temperature esti
 
 | Check | How | Result |
 |---|---|---|
-| Unit + property tests | `cd backend && python -m pytest` | **20 passed** in 0.20 s |
+| Unit + property + handler tests | `cd backend && python -m pytest` | **37 passed** in 0.65 s |
 | Hindcast, Jan 2006 cold wave (Hisar belt, 29.15 N 75.72 E, ERA5, 92 nights) | `python scripts/hindcast.py --preset jan2006 --out ../data/hindcast.jan2006.json` | mustard RED 0 / AMBER 4 / alerts 4 · gram RED 2 / AMBER 2 / alerts 4 · potato AMBER 3 / alerts 3 · wheat 0 alerts. Cold nights at this grid cell: **6, 7, 8 Jan 2006** (min air 2.2, 1.1, 1.9 °C). The rest of the documented 8–15 Jan damage week is **not** cold in ERA5 at this cell. |
 | Restraint ratio against a broadcast-style rule | same JSON: `broadcast_style_alert_nights` = 4 (illustrative: min air ≤ 4 °C; **not** an IMD criterion) | mustard alerted on 4 nights, gram 4, potato 3, wheat 0 — every crop is alerted on at most the 4 cold nights, never on the other 88 |
 | Tonight's real forecast (20 Dec 2026, Open-Meteo, both villages) | saved in `data/forecast.cache.json` | min air 11.0 °C → all 16 Hisar fields GREEN → 0 alerts. What-if −10 °C and clear/calm → 14 alerts, 2 undisturbed (wheat tillering stays GREEN). |

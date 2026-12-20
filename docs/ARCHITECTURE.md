@@ -118,14 +118,13 @@ sequenceDiagram
 
 | Layer | State in this repository |
 |---|---|
-| Frost engine, actions, guard | done and tested in Python — `20 passed` |
-| Front end (3D village, card, phone sim, guard test, Time Machine) | done; runs on a TypeScript mirror of the engine and a **saved** Open-Meteo forecast (`CACHED`). With `VITE_API_BASE` it calls `/api/advisory` and `/api/voice`; on any error it falls back to the template and browser voice |
+| Frost engine, actions, guard | done and tested in Python — `37 passed` (with mocked AWS calls) |
+| Front end (3D village, inspector, phone sim, Guardrail Lab, Time Machine) | done; runs on a TypeScript mirror + saved forecast offline, or calls `/api/assess`, `/api/advisory`, and `/api/voice` when `VITE_API_BASE` is set |
 | Lambda handlers + SAM template | **written and tested locally** (`backend/handlers/`, `template.yaml`, 37 tests with mocked AWS calls); deploy with `docs/DEPLOY_AWS.md` |
 | DynamoDB alert state | created by `template.yaml`; read and written by the assess handler and the daily schedule |
 | Amplify Hosting | `VITE_API_BASE=<api url> npm run build` in `frontend/`, deploy `dist/` |
 
-When the API is not deployed (or `VITE_API_BASE` is not set) the app runs the offline path and says so on screen.
-The UI does not call `/api/assess` yet, so the forecast pill stays `CACHED` even on the live deploy.
+When the API is not deployed (or `VITE_API_BASE` is not set), or on any network error, the app runs the offline path and labels it (`CACHED`, `SIMULATED`).
 
 ## API contract (do not rename fields)
 

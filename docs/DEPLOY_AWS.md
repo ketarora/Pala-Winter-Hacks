@@ -247,7 +247,7 @@ so if you prefer the generated name, add `ALERT_TABLE: !Ref AlertTable` under th
 ## 6. Deploy the API
 
 ```bash
-cd backend && python -m pytest -q          # 20 passed before you ship
+cd backend && python -m pytest -q          # 37 passed before you ship
 cd ..
 sam validate
 sam build
@@ -337,12 +337,12 @@ Rebuild, zip `dist/`, upload the new zip to Amplify.
 ## 8. Make Pala speak first (EventBridge, after the demo works)
 
 ```bash
-aws scheduler create-schedule --name pala-daily-1600-ist --schedule-expression "cron(30 10 * * ? *)" \
+aws scheduler create-schedule --name pala-daily-1600-ist --schedule-expression "cron(0 16 * * ? *)" \
   --schedule-expression-timezone "Asia/Kolkata" --flexible-time-window Mode=OFF \
   --target '{"Arn":"<AssessFunctionArn>","RoleArn":"<scheduler-role-with-lambda:InvokeFunction>"}'
 ```
 
-10:30 UTC is 16:00 IST. The handler with no `village_id` should loop over all villages and commit
+16:00 IST (10:30 UTC). The handler with no `village_id` should loop over all villages and commit
 the alert state (`commit: true`). For the hackathon, a plain EventBridge rule → Lambda target is
 enough; the only change is `commit`.
 
@@ -350,7 +350,7 @@ enough; the only change is `commit`.
 
 ## 9. Before you submit
 
-- [ ] `cd backend && python -m pytest -q` → 20 passed
+- [ ] `cd backend && python -m pytest -q` → 37 passed
 - [ ] `cd frontend && npm run build` → no TypeScript errors
 - [ ] `$API/api/assess` answers with `forecast.source: "LIVE"` and the DynamoDB item appears after a real alert
 - [ ] Amplify link opens in an incognito window on a phone; `?lite=1` also works
