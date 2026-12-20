@@ -14,7 +14,7 @@ export interface SceneProps {
   cloudPct: number;
   windKmh: number;
   meanFrost: number;
-  dawn: number; // 0..1 after 06:00
+  hour: number; // 0..14 -> 18:00 .. 08:00 IST
   packet: { fieldId: string; house: number; key: number } | null;
   houses: { x: number; z: number }[];
   hub: [number, number, number];
@@ -113,20 +113,36 @@ void main(){
 }
 `;
 
+// uNight: 1 = deep night, 0 = full daylight. uWarmEast / uWarmWest: sunrise / sunset band strength.
 const SKY_FS = /* glsl */ `
-uniform float uDawn;
+uniform float uNight;
+uniform float uWarmEast;
+uniform float uWarmWest;
+uniform vec3 uMoonDir;
 varying vec3 vDir;
 void main(){
   float h = clamp(vDir.y, -0.2, 1.0);
-  vec3 zenith = vec3(0.022, 0.040, 0.110);
-  vec3 horizon = vec3(0.085, 0.130, 0.285);
+  float dayMix = 1.0 - uNight;
+  vec3 zenith = mix(vec3(0.018, 0.032, 0.096), vec3(0.125, 0.205, 0.400), dayMix);
+  vec3 horizon = mix(vec3(0.070, 0.108, 0.245), vec3(0.470, 0.470, 0.600), dayMix);
   vec3 col = mix(horizon, zenith, smoothstep(0.0, 0.55, h));
-  // cold moon glow on the left, warm pre-dawn glow on the right
-  float west = smoothstep(-0.15, -0.95, vDir.x);
-  float east = smoothstep(0.15, 0.95, vDir.x);
-  col += vec3(0.10, 0.16, 0.30) * west * (1.0 - smoothstep(0.0, 0.45, h)) * 0.55;
-  col = mix(col, vec3(0.52, 0.33, 0.25), uDawn * east * (1.0 - smoothstep(0.0, 0.26, h)) * 0.62);
-  col += vec3(0.08, 0.12, 0.24) * exp(-abs(h) * 16.0);
+
+  // cool halo around wherever the moon is
+  float m = max(dot(normalize(vDir), normalize(uMoonDir)), 0.0);
+  col += vec3(0.10, 0.15, 0.30) * pow(m, 12.0) * (0.25 + 0.75 * uNight);
+  col += vec3(0.05, 0.08, 0.18) * pow(m, 3.0) * uNight * 0.35;
+
+  // sunset fire in the west (-x), sunrise fire in the east (+x); tall enough to show above the hills
+  float east = smoothstep(-0.05, 0.78, vDir.x);
+  float west = smoothstep(-0.05, 0.78, -vDir.x);
+  float low = 1.0 - smoothstep(0.0, 0.42, h);
+  col = mix(col, vec3(0.98, 0.56, 0.30), clamp(uWarmEast * east * low, 0.0, 1.0));
+  col = mix(col, vec3(0.74, 0.35, 0.23), clamp(uWarmWest * west * low, 0.0, 1.0));
+  col += vec3(0.30, 0.15, 0.06) * uWarmEast * east * pow(low, 3.0);
+  col += vec3(0.22, 0.10, 0.05) * uWarmWest * west * pow(low, 3.0);
+
+  // thin bright horizon line
+  col += vec3(0.05, 0.08, 0.16) * exp(-abs(h) * 16.0) * uNight;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -164,7 +180,7 @@ void main(){
 }
 `;
 
-/* ------------------------------ helpers ------------------------------ */
+/* ------------------------------ textures ------------------------------ */
 
 let _glow: THREE.Texture | null = null;
 function glowTexture(): THREE.Texture {
@@ -183,12 +199,238 @@ function glowTexture(): THREE.Texture {
   return _glow;
 }
 
+let _moon: THREE.Texture | null = null;
+function moonTexture(): THREE.Texture {
+  if (_moon) return _moon;
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#e6edf9'; g.fillRect(0, 0, 512, 256);
+  let s = 7731;
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  // maria: soft darker seas
+  for (let i = 0; i < 18; i++) {
+    const x = 70 + rnd() * 372, y = 40 + rnd() * 172, r = 14 + rnd() * 40;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, 'rgba(150,164,190,0.50)');
+    gr.addColorStop(1, 'rgba(150,164,190,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  // craters: small bright spots with a darker rim
+  for (let i = 0; i < 48; i++) {
+    const x = rnd() * 512, y = 36 + rnd() * 184, r = 1.5 + rnd() * 5;
+    g.fillStyle = 'rgba(255,255,255,0.45)';
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(138,152,178,0.45)'; g.lineWidth = 1.1;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke();
+  }
+  _moon = new THREE.CanvasTexture(c);
+  return _moon;
+}
+
+let _ground: THREE.Texture | null = null;
+function groundTexture(): THREE.Texture {
+  if (_ground) return _ground;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#221a2c'; g.fillRect(0, 0, 256, 256);
+  let s = 4242;
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * 256, y = rnd() * 256, r = 3 + rnd() * 22;
+    const dark = rnd() > 0.45;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, dark ? 'rgba(12,9,20,0.34)' : 'rgba(58,46,74,0.26)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  _ground = new THREE.CanvasTexture(c);
+  _ground.wrapS = _ground.wrapT = THREE.RepeatWrapping;
+  _ground.repeat.set(7, 7);
+  _ground.colorSpace = THREE.SRGBColorSpace;
+  return _ground;
+}
+
+/* ------------------------------ helpers ------------------------------ */
+
 function quad(a: THREE.Vector3, m: THREE.Vector3, b: THREE.Vector3, t: number): THREE.Vector3 {
   const u = 1 - t;
   return new THREE.Vector3(
     u * u * a.x + 2 * u * t * m.x + t * t * b.x,
     u * u * a.y + 2 * u * t * m.y + t * t * b.y,
     u * u * a.z + 2 * u * t * m.z + t * t * b.z,
+  );
+}
+
+const smooth = (e0: number, e1: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+/* ------------------------------ the night, hour by hour ------------------------------ */
+
+// [hourIndex (18:00 = 0 .. 08:00 = 14), night, warmEast, warmWest, starFade]
+const SKY_KEYS: [number, number, number, number, number][] = [
+  [0, 0.50, 0.0, 0.92, 0.22],  // 18:00  dusk: fire still in the west, moon just rising
+  [1, 0.80, 0.0, 0.46, 0.56],  // 19:00
+  [2, 0.92, 0.0, 0.14, 0.76],  // 20:00
+  [3, 1.00, 0.0, 0.03, 0.86],  // 21:00  deep night
+  [10, 1.00, 0.0, 0.0, 0.86],  // 04:00
+  [11, 0.95, 0.07, 0.0, 0.78], // 05:00  first grey in the east
+  [12, 0.84, 0.34, 0.0, 0.42], // 06:00
+  [13, 0.68, 0.74, 0.0, 0.10], // 07:00
+  [14, 0.46, 1.00, 0.0, 0.00], // 08:00  sunrise
+];
+
+interface SkyVals { night: number; warmEast: number; warmWest: number; starFade: number; moonVis: number; moon: [number, number, number] }
+
+function skyForHour(hour: number): SkyVals {
+  const h = Math.max(0, Math.min(14, hour));
+  let a = SKY_KEYS[0];
+  let b = SKY_KEYS[SKY_KEYS.length - 1];
+  for (let i = 0; i < SKY_KEYS.length - 1; i++) {
+    if (h >= SKY_KEYS[i][0] && h <= SKY_KEYS[i + 1][0]) { a = SKY_KEYS[i]; b = SKY_KEYS[i + 1]; break; }
+  }
+  const k = b[0] === a[0] ? 0 : (h - a[0]) / (b[0] - a[0]);
+  const lerp = (x: number, y: number) => x + (y - x) * k;
+
+  // The moon rises in the east (+x) at 18:00, arcs across the north sky and is low in the west by 07:00.
+  const p = Math.max(0, Math.min(1, h / 13));
+  const az = ((72 - 144 * p) * Math.PI) / 180;
+  const el = ((5 + 6.2 * Math.sin(Math.PI * p)) * Math.PI) / 180;
+  const R = 96;
+  const moon: [number, number, number] = [R * Math.cos(el) * Math.sin(az), R * Math.sin(el) + 2, -R * Math.cos(el) * Math.cos(az)];
+  const moonVis = smooth(0.06, 0.15, p) * (1 - smooth(0.86, 0.96, p));
+
+  return { night: lerp(a[1], b[1]), warmEast: lerp(a[2], b[2]), warmWest: lerp(a[3], b[3]), starFade: lerp(a[4], b[4]), moonVis, moon };
+}
+
+const CAM_POS = new THREE.Vector3(0, 11.5, 24);
+const AMB_NIGHT = new THREE.Color('#6c7cb6');
+const AMB_DAY = new THREE.Color('#c9b2c2');
+
+function makeStars(): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  const n = 900;
+  const pos = new Float32Array(n * 3);
+  let s = 987654321;
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < n; i++) {
+    const theta = rnd() * Math.PI * 2;
+    const phi = Math.acos(0.05 + rnd() * 0.80);
+    const r = 140;
+    pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    pos[i * 3 + 1] = r * Math.cos(phi);
+    pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return g;
+}
+
+/** Sky dome, stars, moon and all lights. Everything follows the scrubber hour; values ease toward the target. */
+function Atmosphere({ hour, cloudPct, reducedMotion }: { hour: number; cloudPct: number; reducedMotion: boolean }) {
+  const u = useMemo(() => ({
+    uNight: { value: 1 }, uWarmEast: { value: 0 }, uWarmWest: { value: 0 },
+    uMoonDir: { value: new THREE.Vector3(-0.35, 0.17, -0.92) },
+  }), []);
+  const starGeo = useMemo(makeStars, []);
+  const pole = useMemo(
+    () => new THREE.Vector3(0, Math.sin((29.15 * Math.PI) / 180), -Math.cos((29.15 * Math.PI) / 180)).normalize(),
+    [],
+  );
+
+  const moonGroup = useRef<THREE.Group>(null);
+  const haloBig = useRef<THREE.Sprite>(null);
+  const haloTight = useRef<THREE.Sprite>(null);
+  const moonLight = useRef<THREE.DirectionalLight>(null);
+  const eastLight = useRef<THREE.DirectionalLight>(null);
+  const westLight = useRef<THREE.DirectionalLight>(null);
+  const ambient = useRef<THREE.AmbientLight>(null);
+  const starsGroup = useRef<THREE.Group>(null);
+  const starsMat = useRef<THREE.PointsMaterial>(null);
+
+  const cur = useRef({ night: 1, warmEast: 0, warmWest: 0, starFade: 0.86, moonVis: 1, moon: new THREE.Vector3(9, 20, -94) });
+  const tmpV = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame((_, dt) => {
+    const target = skyForHour(hour);
+    const c = cur.current;
+    const k = 1 - Math.exp(-Math.min(0.08, dt) * 7);
+    c.night += (target.night - c.night) * k;
+    c.warmEast += (target.warmEast - c.warmEast) * k;
+    c.warmWest += (target.warmWest - c.warmWest) * k;
+    c.starFade += (target.starFade - c.starFade) * k;
+    c.moonVis += (target.moonVis - c.moonVis) * k;
+    c.moon.lerp(tmpV.set(target.moon[0], target.moon[1], target.moon[2]), k);
+
+    u.uNight.value = c.night;
+    u.uWarmEast.value = c.warmEast;
+    u.uWarmWest.value = c.warmWest;
+    u.uMoonDir.value.copy(c.moon).sub(CAM_POS).normalize();
+
+    if (moonGroup.current) {
+      moonGroup.current.position.copy(c.moon);
+      moonGroup.current.visible = c.moonVis > 0.015;
+    }
+    if (haloBig.current) (haloBig.current.material as THREE.SpriteMaterial).opacity = 0.34 * c.moonVis;
+    if (haloTight.current) (haloTight.current.material as THREE.SpriteMaterial).opacity = 0.5 * c.moonVis;
+
+    if (moonLight.current) {
+      moonLight.current.position.copy(c.moon);
+      moonLight.current.intensity = (0.22 + 2.7 * c.night) * c.moonVis;
+    }
+    const dayMix = 1 - c.night;
+    if (ambient.current) {
+      ambient.current.intensity = 0.86 + 0.85 * dayMix;
+      ambient.current.color.copy(AMB_NIGHT).lerp(AMB_DAY, dayMix);
+    }
+    if (eastLight.current) eastLight.current.intensity = c.warmEast * 2.7;
+    if (westLight.current) westLight.current.intensity = c.warmWest * 1.9;
+
+    // the star field turns around the north celestial pole, 15 degrees per hour
+    if (starsGroup.current) starsGroup.current.quaternion.setFromAxisAngle(pole, (-hour * Math.PI) / 12);
+    if (starsMat.current) {
+      starsMat.current.opacity = (0.10 + 0.9 * (1 - cloudPct / 100)) * c.starFade * (0.35 + 0.65 * c.night);
+    }
+  });
+
+  // set the initial look before the first frame so there is no flash of the wrong sky
+  const initial = useMemo(() => skyForHour(hour), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <>
+      <ambientLight ref={ambient} intensity={0.75 + 0.95 * (1 - initial.night)} color="#6c7cb6" />
+      <directionalLight ref={moonLight} position={initial.moon} intensity={2.6 * initial.moonVis} color="#bdd4ff" />
+      <directionalLight ref={eastLight} position={[75, 10, -35]} intensity={initial.warmEast * 2.7} color="#ffb27a" />
+      <directionalLight ref={westLight} position={[-75, 8, -35]} intensity={initial.warmWest * 1.9} color="#ff9560" />
+
+      <mesh>
+        <sphereGeometry args={[170, 36, 24]} />
+        <shaderMaterial vertexShader={SKY_VS} fragmentShader={SKY_FS} uniforms={u} side={THREE.BackSide} depthWrite={false} />
+      </mesh>
+
+      <group ref={starsGroup}>
+        <points geometry={starGeo}>
+          <pointsMaterial ref={starsMat} map={glowTexture()} color="#d9f1ff" size={3.2} sizeAttenuation transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </points>
+      </group>
+
+      <group ref={moonGroup} position={initial.moon}>
+        <mesh>
+          <sphereGeometry args={[3.3, 40, 28]} />
+          <meshBasicMaterial map={moonTexture()} color="#f4f8ff" />
+        </mesh>
+        <sprite ref={haloBig} scale={[34, 34, 1]}>
+          <spriteMaterial map={glowTexture()} color="#9fc4ff" transparent opacity={0.34} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </sprite>
+        <sprite ref={haloTight} scale={[11, 11, 1]}>
+          <spriteMaterial map={glowTexture()} color="#e4eeff" transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </sprite>
+      </group>
+    </>
   );
 }
 
@@ -253,58 +495,7 @@ function SelectedBeam({ field }: { field: SceneField }) {
   );
 }
 
-/* ------------------------------ scene pieces ------------------------------ */
-
-function SkyDome({ dawn }: { dawn: number }) {
-  const uniforms = useMemo(() => ({ uDawn: { value: 0 } }), []);
-  useFrame(() => { uniforms.uDawn.value = dawn; });
-  return (
-    <mesh scale={[-1, 1, 1]}>
-      <sphereGeometry args={[170, 36, 24]} />
-      <shaderMaterial vertexShader={SKY_VS} fragmentShader={SKY_FS} uniforms={uniforms} side={THREE.BackSide} depthWrite={false} />
-    </mesh>
-  );
-}
-
-function Stars({ cloudPct }: { cloudPct: number }) {
-  const geo = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    const n = 900;
-    const pos = new Float32Array(n * 3);
-    let s = 987654321;
-    const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-    for (let i = 0; i < n; i++) {
-      const theta = rnd() * Math.PI * 2;
-      const phi = Math.acos(0.03 + rnd() * 0.78); // dense near the horizon band
-      const r = 140;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.cos(phi) + 1.5;
-      pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-    }
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return g;
-  }, []);
-  const opacity = 0.12 + 0.88 * (1 - Math.min(100, Math.max(0, cloudPct)) / 100);
-  return (
-    <points geometry={geo}>
-      <pointsMaterial map={glowTexture()} color="#d9f1ff" size={3.4} sizeAttenuation transparent opacity={opacity} depthWrite={false} blending={THREE.AdditiveBlending} />
-    </points>
-  );
-}
-
-function Moon() {
-  return (
-    <group position={[-30, 20, -82]}>
-      <mesh>
-        <sphereGeometry args={[3.2, 24, 16]} />
-        <meshBasicMaterial color="#eaf5ff" />
-      </mesh>
-      <sprite scale={[30, 30, 1]}>
-        <spriteMaterial map={glowTexture()} color="#9fc4ff" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} />
-      </sprite>
-    </group>
-  );
-}
+/* ------------------------------ the village ------------------------------ */
 
 function Hills() {
   const mounds: [number, number, number, number, number, number][] = [
@@ -323,61 +514,294 @@ function Hills() {
   );
 }
 
-const TREES: [number, number, number][] = [
-  [-14.2, -6.2, 1.05], [-15.4, 1.2, 0.9], [-13.8, 6.6, 1.2], [14.6, -6.0, 1.0], [15.8, 0.4, 1.15], [14.0, 6.0, 0.95],
-  [-9.0, -11.2, 0.9], [8.6, -11.4, 1.05], [12.2, -12.0, 0.85], [-12.8, -11.6, 1.1], [5.0, -12.4, 0.8], [-4.8, -12.6, 0.95],
+// [x, z, scale, roundCanopy, tint]
+const TREES: [number, number, number, boolean, number][] = [
+  [-14.4, -6.2, 1.05, false, 0], [-15.6, 1.2, 0.95, true, 1], [-13.8, 6.6, 1.2, false, 0], [14.8, -6.0, 1.0, true, 0],
+  [16.0, 0.4, 1.15, false, 0], [14.0, 6.0, 0.95, true, 1], [-9.2, -11.4, 0.9, true, 0], [8.8, -11.6, 1.05, false, 0],
+  [12.4, -12.2, 0.85, true, 1], [-13.0, -11.8, 1.1, false, 0], [5.0, -12.6, 0.8, true, 0], [-4.8, -12.8, 0.95, false, 0],
+  [-18.5, -1.5, 1.1, true, 0], [18.2, -2.8, 1.05, false, 0],
 ];
 
-function Trees() {
+function Tree({ spec }: { spec: [number, number, number, boolean, number] }) {
+  const [x, z, s, round, tint] = spec;
+  const c1 = round ? (tint > 0.5 ? '#2d4755' : '#26414d') : '#223a4b';
+  const c2 = round ? '#3a5b69' : '#33576c';
   return (
-    <group>
-      {TREES.map(([x, z, s], i) => (
-        <group key={i} position={[x, 0, z]} scale={s}>
-          <mesh position={[0, 0.5, 0]}>
-            <cylinderGeometry args={[0.11, 0.16, 1.0, 6]} />
-            <meshStandardMaterial color="#2a2030" roughness={1} />
+    <group position={[x, 0, z]} scale={s}>
+      <mesh position={[0, 0.5, 0]}>
+        <cylinderGeometry args={[0.09, 0.15, 1.0, 6]} />
+        <meshStandardMaterial color="#2a2030" roughness={1} />
+      </mesh>
+      {round ? (
+        <>
+          <mesh position={[0, 1.52, 0]}>
+            <icosahedronGeometry args={[0.72, 1]} />
+            <meshStandardMaterial color={c1} roughness={1} flatShading />
           </mesh>
-          <mesh position={[0, 1.6, 0]}>
-            <coneGeometry args={[0.9, 1.7, 7]} />
-            <meshStandardMaterial color="#213747" roughness={1} flatShading />
+          <mesh position={[0.42, 1.3, 0.18]}>
+            <icosahedronGeometry args={[0.5, 1]} />
+            <meshStandardMaterial color={c1} roughness={1} flatShading />
           </mesh>
-          <mesh position={[0, 2.45, 0]}>
-            <coneGeometry args={[0.62, 1.25, 7]} />
-            <meshStandardMaterial color="#33566a" roughness={1} flatShading />
+          <mesh position={[-0.38, 1.4, -0.12]}>
+            <icosahedronGeometry args={[0.52, 1]} />
+            <meshStandardMaterial color={c2} roughness={1} flatShading />
+          </mesh>
+        </>
+      ) : (
+        <>
+          <mesh position={[0, 1.55, 0]}>
+            <coneGeometry args={[0.8, 1.6, 7]} />
+            <meshStandardMaterial color={c1} roughness={1} flatShading />
+          </mesh>
+          <mesh position={[0, 2.4, 0]}>
+            <coneGeometry args={[0.55, 1.2, 7]} />
+            <meshStandardMaterial color={c2} roughness={1} flatShading />
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
+
+function Gable({ w, rise, color, z }: { w: number; rise: number; color: string; z: number }) {
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-w / 2, 0, 0, w / 2, 0, 0, 0, rise, 0]), 3));
+    g.computeVertexNormals();
+    return g;
+  }, [w, rise]);
+  return (
+    <mesh geometry={geo} position={[0, 0, z]}>
+      <meshStandardMaterial color={color} roughness={1} side={THREE.DoubleSide} />
+    </mesh>
+  );
+}
+
+function Smoke({ x, y, z, reducedMotion }: { x: number; y: number; z: number; reducedMotion: boolean }) {
+  const refs = useRef<(THREE.Sprite | null)[]>([]);
+  const seed = useRef(0.5 + (x * 0.37 + z * 0.21) % 1);
+  useFrame((state) => {
+    const t = reducedMotion ? 2.0 : state.clock.elapsedTime + seed.current * 5;
+    for (let i = 0; i < 5; i++) {
+      const s = refs.current[i];
+      if (!s) continue;
+      const ph = (t * 0.2 + i / 5) % 1;
+      s.position.set(x + ph * 0.55 + Math.sin(ph * 5.0 + i) * 0.26 * ph, y + ph * 2.4, z + Math.cos(ph * 3.0 + i) * 0.12);
+      const sc = 0.3 + ph * 1.35;
+      s.scale.set(sc, sc, 1);
+      (s.material as THREE.SpriteMaterial).opacity = 0.15 * (1 - ph) * Math.min(1, ph * 7);
+    }
+  });
+  return (
+    <>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <sprite key={i} ref={(r) => { refs.current[i] = r; }}>
+          <spriteMaterial map={glowTexture()} color="#b9c4dc" transparent opacity={0} depthWrite={false} />
+        </sprite>
+      ))}
+    </>
+  );
+}
+
+interface HouseLook {
+  wall: string; wallDark: string; gable: string; roof: string; ridge: string; trim: string;
+  w: number; d: number; ht: number; rot: number; chimney: boolean; lit: [boolean, boolean]; hay: number;
+}
+
+const HOUSE_LOOK: HouseLook[] = [
+  { wall: '#4b3a3d', wallDark: '#3a2c31', gable: '#45353a', roof: '#33262c', ridge: '#5b4a4c', trim: '#2c222a', w: 2.0, d: 1.5, ht: 1.12, rot: 0.0, chimney: true, lit: [true, true], hay: 1 },
+  { wall: '#584438', wallDark: '#44342c', gable: '#4f3d33', roof: '#3a2b27', ridge: '#6a5446', trim: '#32251f', w: 1.72, d: 1.42, ht: 1.04, rot: 0.05, chimney: false, lit: [true, false], hay: 0 },
+  { wall: '#40384a', wallDark: '#342d3e', gable: '#3b3345', roof: '#2c2536', ridge: '#54496a', trim: '#2a2436', w: 2.15, d: 1.58, ht: 1.18, rot: -0.04, chimney: true, lit: [true, true], hay: -1 },
+  { wall: '#4f3d3a', wallDark: '#3d2f2e', gable: '#483734', roof: '#35282b', ridge: '#5e4a48', trim: '#2e2324', w: 1.82, d: 1.46, ht: 1.08, rot: 0.03, chimney: false, lit: [true, true], hay: 0 },
+  { wall: '#463b47', wallDark: '#382f3a', gable: '#403641', roof: '#302738', ridge: '#584c62', trim: '#2b2432', w: 2.05, d: 1.5, ht: 1.12, rot: -0.05, chimney: false, lit: [false, true], hay: 1 },
+  { wall: '#53413b', wallDark: '#41332f', gable: '#4b3b35', roof: '#382a27', ridge: '#62504a', trim: '#302523', w: 1.76, d: 1.42, ht: 1.02, rot: 0.06, chimney: false, lit: [true, true], hay: 0 },
+];
+
+function House({ pos, idx, reducedMotion }: { pos: { x: number; z: number }; idx: number; reducedMotion: boolean }) {
+  const look = HOUSE_LOOK[idx % HOUSE_LOOK.length];
+  const { w, d, ht } = look;
+  const tex = glowTexture();
+  const y0 = 0.16;
+  const theta = 0.56; // roof pitch, ~32 degrees
+  const rise = Math.tan(theta) * (w / 2);
+  const slab = w / 2 / Math.cos(theta) + 0.06;
+  const cy = d / 2 + 0.85; // courtyard wall line
+  const seg = (w + 0.58) / 2; // front courtyard wall, split by the gate
+  const chimX = w * 0.24;
+  const chimTop = y0 + ht + rise * 0.6 + 0.42;
+
+  return (
+    <group position={[pos.x, 0, pos.z]} rotation-y={look.rot}>
+      {/* plinth */}
+      <mesh position={[0, 0.08, 0]}>
+        <boxGeometry args={[w + 0.26, 0.16, d + 0.26]} />
+        <meshStandardMaterial color="#2a2028" roughness={1} />
+      </mesh>
+      {/* mud-plaster wall */}
+      <mesh position={[0, y0 + ht / 2, 0]}>
+        <boxGeometry args={[w, ht, d]} />
+        <meshStandardMaterial color={look.wall} roughness={0.95} />
+      </mesh>
+
+      {/* pitched roof: two slabs, a ridge cap and two gable ends */}
+      <group position={[0, y0 + ht, 0]}>
+        <mesh position={[-w / 4, rise / 2, 0]} rotation-z={theta}>
+          <boxGeometry args={[slab, 0.075, d + 0.28]} />
+          <meshStandardMaterial color={look.roof} roughness={1} />
+        </mesh>
+        <mesh position={[w / 4, rise / 2, 0]} rotation-z={-theta}>
+          <boxGeometry args={[slab, 0.075, d + 0.28]} />
+          <meshStandardMaterial color={look.roof} roughness={1} />
+        </mesh>
+        <mesh position={[0, rise + 0.01, 0]} rotation-x={Math.PI / 2}>
+          <cylinderGeometry args={[0.055, 0.055, d + 0.32, 8]} />
+          <meshStandardMaterial color={look.ridge} roughness={1} />
+        </mesh>
+        <Gable w={w} rise={rise} color={look.gable} z={d / 2 + 0.004} />
+        <Gable w={w} rise={rise} color={look.gable} z={-d / 2 - 0.004} />
+      </group>
+
+      {/* windows: frame, pane, sill, lintel; one house has a dark window */}
+      {[-1, 1].map((side, i) => {
+        const lit = look.lit[i];
+        const wx = side * w * 0.26;
+        return (
+          <group key={i} position={[wx, y0 + ht * 0.58, d / 2 + 0.012]}>
+            <mesh position={[0, 0, -0.004]}>
+              <planeGeometry args={[0.42, 0.46]} />
+              <meshBasicMaterial color="#1d1620" />
+            </mesh>
+            <mesh position={[0, 0, 0.006]}>
+              <planeGeometry args={[0.30, 0.34]} />
+              <meshBasicMaterial color={lit ? '#ffc466' : '#191420'} />
+            </mesh>
+            {lit ? (
+              <sprite position={[0, 0, 0.14]} scale={[1.15, 1.15, 1]}>
+                <spriteMaterial map={tex} color="#ffb347" transparent opacity={0.45} depthWrite={false} blending={THREE.AdditiveBlending} />
+              </sprite>
+            ) : null}
+            <mesh position={[0, 0.26, 0.02]}>
+              <boxGeometry args={[0.5, 0.06, 0.07]} />
+              <meshStandardMaterial color={look.trim} roughness={1} />
+            </mesh>
+            <mesh position={[0, -0.22, 0.035]}>
+              <boxGeometry args={[0.46, 0.05, 0.11]} />
+              <meshStandardMaterial color={look.trim} roughness={1} />
+            </mesh>
+          </group>
+        );
+      })}
+
+      {/* door */}
+      <mesh position={[0, y0 + 0.37, d / 2 + 0.012]}>
+        <planeGeometry args={[0.36, 0.66]} />
+        <meshBasicMaterial color="#22181b" />
+      </mesh>
+      <mesh position={[0, y0 + 0.74, d / 2 + 0.02]}>
+        <boxGeometry args={[0.54, 0.07, 0.08]} />
+        <meshStandardMaterial color={look.trim} roughness={1} />
+      </mesh>
+
+      {/* courtyard wall with a gate gap in front of the door */}
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[side * (0.36 + seg / 2), 0.14, cy]}>
+          <boxGeometry args={[seg, 0.28, 0.1]} />
+          <meshStandardMaterial color={look.wallDark} roughness={1} />
+        </mesh>
+      ))}
+      {[-1, 1].map((side) => (
+        <mesh key={`g${side}`} position={[side * 0.4, 0.3, cy]}>
+          <boxGeometry args={[0.1, 0.6, 0.12]} />
+          <meshStandardMaterial color={look.wallDark} roughness={1} />
+        </mesh>
+      ))}
+      {[-1, 1].map((side) => (
+        <mesh key={`s${side}`} position={[side * (w / 2 + 0.65), 0.14, d / 2 + 0.42]}>
+          <boxGeometry args={[0.1, 0.28, 0.86]} />
+          <meshStandardMaterial color={look.wallDark} roughness={1} />
+        </mesh>
+      ))}
+
+      {/* haystack beside the wall */}
+      {look.hay !== 0 ? (
+        <group position={[look.hay * (w / 2 + 0.72), 0, -d * 0.1]}>
+          <mesh position={[0, 0.36, 0]}>
+            <coneGeometry args={[0.42, 0.72, 9]} />
+            <meshStandardMaterial color="#6b5637" roughness={1} flatShading />
+          </mesh>
+          <mesh position={[0, 0.74, 0]}>
+            <coneGeometry args={[0.16, 0.22, 9]} />
+            <meshStandardMaterial color="#7a6544" roughness={1} flatShading />
           </mesh>
         </group>
+      ) : null}
+
+      {/* chimney and its slow smoke */}
+      {look.chimney ? (
+        <>
+          <mesh position={[chimX, y0 + ht + rise * 0.6 + 0.09, -d * 0.2]}>
+            <boxGeometry args={[0.2, 0.62, 0.2]} />
+            <meshStandardMaterial color={look.wallDark} roughness={1} />
+          </mesh>
+          <Smoke x={chimX} y={chimTop} z={-d * 0.2} reducedMotion={reducedMotion} />
+        </>
+      ) : null}
+    </group>
+  );
+}
+
+function Houses({ houses, reducedMotion }: { houses: { x: number; z: number }[]; reducedMotion: boolean }) {
+  return (
+    <group>
+      {houses.map((h, i) => (
+        <House key={i} pos={h} idx={i} reducedMotion={reducedMotion} />
       ))}
     </group>
   );
 }
 
-function Houses({ houses }: { houses: { x: number; z: number }[] }) {
-  const tex = glowTexture();
+function HandPump({ pos }: { pos: [number, number, number] }) {
+  const steel = '#46506a';
+  return (
+    <group position={pos}>
+      <mesh position={[0, 0.06, 0]}>
+        <boxGeometry args={[0.52, 0.12, 0.52]} />
+        <meshStandardMaterial color="#2a222c" roughness={1} />
+      </mesh>
+      <mesh position={[0, 0.4, 0]}>
+        <cylinderGeometry args={[0.055, 0.07, 0.76, 10]} />
+        <meshStandardMaterial color={steel} roughness={0.55} metalness={0.35} />
+      </mesh>
+      <mesh position={[0, 0.82, 0]}>
+        <cylinderGeometry args={[0.1, 0.08, 0.12, 10]} />
+        <meshStandardMaterial color={steel} roughness={0.55} metalness={0.35} />
+      </mesh>
+      <mesh position={[0.2, 0.66, 0]} rotation-z={-0.35}>
+        <boxGeometry args={[0.44, 0.05, 0.05]} />
+        <meshStandardMaterial color={steel} roughness={0.55} metalness={0.35} />
+      </mesh>
+      <mesh position={[0, 0.72, 0.17]} rotation-x={0.55}>
+        <boxGeometry args={[0.06, 0.28, 0.06]} />
+        <meshStandardMaterial color={steel} roughness={0.55} metalness={0.35} />
+      </mesh>
+    </group>
+  );
+}
+
+function Paths() {
+  const mat = <meshStandardMaterial color="#3a2e3c" roughness={1} />;
   return (
     <group>
-      {houses.map((h, i) => (
-        <group key={i} position={[h.x, 0, h.z]}>
-          <mesh position={[0, 0.55, 0]}>
-            <boxGeometry args={[1.7, 1.1, 1.4]} />
-            <meshStandardMaterial color="#3a2f3c" roughness={1} />
-          </mesh>
-          <mesh position={[0, 1.45, 0]} rotation-y={Math.PI / 4}>
-            <coneGeometry args={[1.35, 0.8, 4]} />
-            <meshStandardMaterial color="#2a2230" roughness={1} />
-          </mesh>
-          {[-0.42, 0.42].map((dx) => (
-            <group key={dx}>
-              <mesh position={[dx, 0.58, 0.71]}>
-                <planeGeometry args={[0.3, 0.32]} />
-                <meshBasicMaterial color="#ffbe58" />
-              </mesh>
-              <sprite position={[dx, 0.58, 0.8]} scale={[1.0, 1.0, 1]}>
-                <spriteMaterial map={tex} color="#ffb347" transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} />
-              </sprite>
-            </group>
-          ))}
-        </group>
-      ))}
+      {/* spine path from the hub between the fields */}
+      <mesh position={[0, 0.012, -2.55]}>
+        <boxGeometry args={[0.6, 0.02, 13.3]} />
+        {mat}
+      </mesh>
+      {/* lane in front of the courtyards */}
+      <mesh position={[0, 0.014, -7.05]}>
+        <boxGeometry args={[24, 0.02, 0.66]} />
+        <meshStandardMaterial color="#3a2e3c" roughness={1} />
+      </mesh>
     </group>
   );
 }
@@ -635,37 +1059,35 @@ function FpsProbe({ onLow }: { onLow: () => void }) {
 
 /* ------------------------------ scene ------------------------------ */
 
-export function VillageScene({ fields, cloudPct, windKmh, meanFrost, dawn, packet, houses, hub, reducedMotion, preset, onSelect, onLowFps }: SceneProps) {
+export function VillageScene({ fields, cloudPct, windKmh, meanFrost, hour, packet, houses, hub, reducedMotion, preset, onSelect, onLowFps }: SceneProps) {
   const selected = fields.find((f) => f.selected) ?? null;
   return (
     <>
       <color attach="background" args={['#060b1c']} />
-      <SkyDome dawn={dawn} />
-      <Stars cloudPct={cloudPct} />
-      <Moon />
-      <ambientLight intensity={0.8} color="#6f7fb8" />
-      <directionalLight position={[-30, 24, -60]} intensity={2.6} color="#bdd4ff" />
+      <Atmosphere hour={hour} cloudPct={cloudPct} reducedMotion={reducedMotion} />
       <pointLight position={[hub[0], 4.0, hub[2] + 0.6]} intensity={24} distance={22} decay={2} color="#ffb347" />
 
       <Hills />
-      <Trees />
+      {TREES.map((t, i) => <Tree key={i} spec={t} />)}
 
-      {/* ground: dark soil with a soft moonlit pool in the middle */}
+      {/* ground: mottled soil with a soft moonlit pool in the middle */}
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, 0]}>
         <planeGeometry args={[220, 220]} />
-        <meshStandardMaterial color="#1a1425" roughness={1} />
+        <meshStandardMaterial map={groundTexture()} roughness={1} />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.0, -1.5]}>
         <circleGeometry args={[19, 48]} />
         <meshBasicMaterial color="#2c3d78" transparent opacity={0.22} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
 
+      <Paths />
       {fields.map((f) => (
         <FieldMesh key={f.id} f={f} reducedMotion={reducedMotion} onSelect={onSelect} />
       ))}
       {selected ? <SelectedBeam field={selected} /> : null}
 
-      <Houses houses={houses} />
+      <Houses houses={houses} reducedMotion={reducedMotion} />
+      <HandPump pos={[4.15, 0, -7.55]} />
       <Hub hub={hub} reducedMotion={reducedMotion} packet={packet} />
       <Packet hub={hub} houses={houses} packet={packet} />
       <Mist density={0.45 + meanFrost * 0.75} speed={Math.max(0.3, windKmh)} reducedMotion={reducedMotion} />

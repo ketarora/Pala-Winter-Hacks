@@ -95,7 +95,8 @@ export default function App() {
   const cloudPct = isHistory ? 10 : cur?.cloud_pct ?? 40;
   const windKmh = isHistory ? 4 : cur?.wind_kmh ?? 6;
   const meanFrost = sceneFields.reduce((a, f) => a + f.frost, 0) / Math.max(1, sceneFields.length);
-  const dawn = !isHistory && hi >= 12 ? Math.min(1, (hi - 11) / 3) : 0;
+  // The sky, moon, stars and lights follow the scrubbed hour. Time Machine has no hourly trace: use 3 am.
+  const skyHour = isHistory ? 9 : hi;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -145,7 +146,7 @@ export default function App() {
               cloudPct={cloudPct}
               windKmh={windKmh}
               meanFrost={meanFrost}
-              dawn={dawn}
+              hour={skyHour}
               packet={s.packet}
               houses={HOUSES}
               hub={HUB}
