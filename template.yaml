@@ -1,0 +1,131 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Pala API - frost engine, advisory agent, Hindi voice (ap-south-1)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 25
+    MemorySize: 512
+    Environment:
+      Variables:
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        ALERT_TABLE: !Ref AlertTable
+        POLLY_VOICE: Kajal
+        POLLY_ENGINE: neural
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: none
+    Description: Exact model id or inference-profile id from the Bedrock console (in ap-south-1). "none" = template fallback only.
+  AllowedOrigin:
+    Type: String
+    Default: http://localhost:3000
+    Description: Comma-separated list of browser origins allowed by CORS (local dev + Amplify domain)
+
+Resources:
+  AlertTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: pala_alert_state
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: field_id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: field_id, KeyType: HASH }
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: !Split [",", !Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+
+  AssessFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.assess.handler
+      Description: Forecast + frost engine + DynamoDB restraint rule (no LLM)
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref AlertTable }
+      Events:
+        Assess:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /api/assess, Method: POST }
+        Villages:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /api/villages, Method: GET }
+
+  AdvisoryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.advisory.handler
+      Description: Strands agent on Bedrock writes the Hindi advisory; guard validates it
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource: "*"          # narrow to your model / inference-profile ARN later
+      Events:
+        Advisory:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /api/advisory, Method: POST }
+
+  VoiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.voice.handler
+      Description: Amazon Polly Hindi voice note (mp3)
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [polly:SynthesizeSpeech]
+              Resource: "*"
+      Events:
+        Voice:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /api/voice, Method: POST }
+
+  DailySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: pala-daily-1600-ist
+      Description: Pala speaks first - assess every village daily at 16:00 IST and commit alert state
+      FlexibleTimeWindow: { Mode: OFF }
+      ScheduleExpression: cron(30 10 * * ? *)
+      ScheduleExpressionTimezone: Asia/Kolkata
+      Target:
+        Arn: !GetAtt AssessFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: invoke-assess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt AssessFunction.Arn
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  AssessFunctionArn:
+    Value: !GetAtt AssessFunction.Arn
+  AlertTableName:
+    Value: !Ref AlertTable
