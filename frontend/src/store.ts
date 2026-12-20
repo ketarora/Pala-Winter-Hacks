@@ -69,7 +69,7 @@ export const useStore = create<State>((set) => ({
   sentFieldIds: [],
   lite: false,
   preset: 1,
-  showLabels: true,
+  showLabels: false,
   provenanceOpen: false,
 
   setVillage: (id) => set({ villageId: id, selectedId: null, phoneOpen: false, sentFieldIds: [], playingNight: false }),

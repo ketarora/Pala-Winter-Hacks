@@ -284,7 +284,7 @@ export default function App() {
         ) : (
           <Canvas
             dpr={[1, 1.75]}
-            camera={{ position: [0, 11.5, 24], fov: 45, near: 0.1, far: 400 }}
+            camera={{ position: [0, 9.0, 16.5], fov: 45, near: 0.1, far: 400 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
             onPointerMissed={() => s.select(null)}
           >

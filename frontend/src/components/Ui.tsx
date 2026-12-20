@@ -264,6 +264,21 @@ export function Controls({ views, hours }: { views: FieldView[]; hours: Hour[] }
   } = useStore();
 
   const sel = views.find((v) => v.field.id === selectedId) ?? null;
+  const chartWrapRef = useRef<HTMLDivElement>(null);
+  const [chartWidth, setChartWidth] = useState(960);
+
+  useEffect(() => {
+    const el = chartWrapRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => {
+      const w = Math.round(el.clientWidth);
+      if (w > 120) setChartWidth(w);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mode]);
 
   // Village-wide min/mean canopy envelope when no specific field is selected
   const envelope = useMemo(() => {
@@ -293,9 +308,9 @@ export function Controls({ views, hours }: { views: FieldView[]; hours: Hour[] }
     return out;
   }, [views]);
 
-  // Chart geometry with uniform SVG aspect ratio so circles stay round
+  // Chart geometry locked 1:1 to container pixel width so dots stay round AND align cleanly with the range thumb below
   const chart = useMemo(() => {
-    const W = 720, H = 68, padX = 14, padY = 10;
+    const W = chartWidth, H = 46, padX = 7, padY = 8;
     if (sel?.trace && sel.trace.length > 1) {
       const trace = sel.trace;
       const vals = [...trace.map((p) => p.canopy_c), ...trace.map((p) => p.air_c)];
@@ -336,7 +351,7 @@ export function Controls({ views, hours }: { views: FieldView[]; hours: Hour[] }
       curVal: envelope[Math.min(hourIndex, envelope.length - 1)].min_c,
       curAir: envelope[Math.min(hourIndex, envelope.length - 1)].air_c,
     };
-  }, [sel, envelope, hourIndex]);
+  }, [sel, envelope, hourIndex, chartWidth]);
 
   const onSvgClick = (e: React.MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -380,7 +395,7 @@ export function Controls({ views, hours }: { views: FieldView[]; hours: Hour[] }
           </div>
 
           {chart ? (
-            <div className="chart-shell">
+            <div className="chart-shell" ref={chartWrapRef}>
               <svg
                 viewBox={`0 0 ${chart.W} ${chart.H}`}
                 className="ribbon-svg"
@@ -388,20 +403,20 @@ export function Controls({ views, hours }: { views: FieldView[]; hours: Hour[] }
                 role="img"
                 aria-label={t(lang, 'nightRibbon')}
               >
-                <line x1="14" x2={chart.W - 14} y1={chart.H - 6} y2={chart.H - 6} stroke="rgba(220,238,255,0.12)" />
+                <line x1="7" x2={chart.W - 7} y1={chart.H - 4} y2={chart.H - 4} stroke="rgba(220,238,255,0.12)" />
                 {chart.dangerY !== null ? (
                   <>
-                    <rect x="14" y={chart.dangerY} width={chart.W - 28} height={Math.max(0, chart.H - 6 - chart.dangerY)} fill="rgba(244,63,94,0.08)" />
-                    <line x1="14" x2={chart.W - 14} y1={chart.dangerY} y2={chart.dangerY} stroke="#F43F5E" strokeOpacity="0.65" strokeWidth="1.2" strokeDasharray="5 4" />
-                    <text x={chart.W - 16} y={Math.max(10, chart.dangerY - 3)} textAnchor="end" fill="#fda4af" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                    <rect x="7" y={chart.dangerY} width={chart.W - 14} height={Math.max(0, chart.H - 4 - chart.dangerY)} fill="rgba(244,63,94,0.08)" />
+                    <line x1="7" x2={chart.W - 7} y1={chart.dangerY} y2={chart.dangerY} stroke="#F43F5E" strokeOpacity="0.65" strokeWidth="1.2" strokeDasharray="5 4" />
+                    <text x={chart.W - 10} y={Math.max(10, chart.dangerY - 3)} textAnchor="end" fill="#fda4af" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
                       Danger ≤ {sel!.danger_c}°
                     </text>
                   </>
                 ) : null}
                 {chart.watchY !== null ? (
                   <>
-                    <line x1="14" x2={chart.W - 14} y1={chart.watchY} y2={chart.watchY} stroke="#FBBF24" strokeOpacity="0.5" strokeWidth="1.1" strokeDasharray="2 4" />
-                    <text x="16" y={Math.max(10, chart.watchY - 3)} textAnchor="start" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                    <line x1="7" x2={chart.W - 7} y1={chart.watchY} y2={chart.watchY} stroke="#FBBF24" strokeOpacity="0.5" strokeWidth="1.1" strokeDasharray="2 4" />
+                    <text x="10" y={Math.max(10, chart.watchY - 3)} textAnchor="start" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
                       Watch ≤ {sel!.watch_c}°
                     </text>
                   </>

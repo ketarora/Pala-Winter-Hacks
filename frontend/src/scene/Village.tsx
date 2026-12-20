@@ -1320,9 +1320,9 @@ function Sparkles({ intensity, reducedMotion }: { intensity: number; reducedMoti
 /* ------------------------------ camera ------------------------------ */
 
 const CAM_PRESETS: { pos: [number, number, number]; target: [number, number, number] }[] = [
-  { pos: [0, 11.5, 24], target: [0, 2.3, -3.5] },
-  { pos: [13.5, 2.4, 11], target: [0, 1.5, -2.5] },
-  { pos: [-3.8, 4.8, 13.5], target: [0, 0.4, 0.8] },
+  { pos: [0, 9.0, 16.5], target: [0, 0.2, -1.8] },
+  { pos: [11.2, 2.4, 9.6], target: [0, 0.6, -2.0] },
+  { pos: [-3.4, 4.2, 11.4], target: [0, 0.4, 0.5] },
 ];
 
 function CameraRig({ preset, selected }: { preset: number; selected: SceneField | null }) {
@@ -1385,7 +1385,7 @@ function CameraRig({ preset, selected }: { preset: number; selected: SceneField 
   return (
     <OrbitControls
       makeDefault
-      target={[0, 2.3, -3.5]}
+      target={[0, 0.2, -1.8]}
       enablePan={false}
       enableDamping
       dampingFactor={0.08}
@@ -1433,18 +1433,26 @@ export function VillageScene({
 }: SceneProps) {
   const selected = fields.find((f) => f.selected) ?? null;
 
-  // Show at most one representative spatial pin per crop when Plot tags are on, keeping the 3D scene uncluttered
+  // Show at most one representative spatial pin per crop when Plot tags are on, spaced apart so labels never collide
   const representativeIds = useMemo(() => {
     if (!showLabels) return new Set<string>();
-    const seen = new Set<string>();
-    const ids = new Set<string>();
+    const seenCrops = new Set<string>();
+    const chosen: SceneField[] = [];
     for (const f of fields) {
-      if (!seen.has(f.crop)) {
-        seen.add(f.crop);
-        ids.add(f.id);
+      if (seenCrops.has(f.crop)) continue;
+      const tooClose = chosen.some((c) => Math.hypot(c.x - f.x, c.z - f.z) < 6.0);
+      if (!tooClose) {
+        seenCrops.add(f.crop);
+        chosen.push(f);
       }
     }
-    return ids;
+    for (const f of fields) {
+      if (!seenCrops.has(f.crop)) {
+        seenCrops.add(f.crop);
+        chosen.push(f);
+      }
+    }
+    return new Set(chosen.map((c) => c.id));
   }, [fields, showLabels]);
 
   const alertedHouses = useMemo(() => {
