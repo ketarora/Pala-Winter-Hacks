@@ -1,0 +1,23 @@
+# dependencies & builds
+node_modules/
+frontend/dist/
+frontend/.vite/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# aws sam
+.aws-sam/
+samconfig.toml
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
