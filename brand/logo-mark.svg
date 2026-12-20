@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pala logo: a frost crystal around a diya flame">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16224A"/>
+      <stop offset="1" stop-color="#0A1128"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.52" r="0.42">
+      <stop offset="0" stop-color="#FFB347" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FFB347" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="none" stroke="#D9F1FF" stroke-opacity="0.16" stroke-width="4"/>
+  <circle cx="256" cy="256" r="206" fill="url(#lamp)"/>
+  <g stroke="#D9F1FF" stroke-width="17" stroke-linecap="round" fill="none">
+      <line x1="256" y1="256" x2="256.0" y2="58.0" />
+      <line x1="256.0" y1="152.0" x2="148.1" y2="151.8" />
+      <line x1="256.0" y1="152.0" x2="363.9" y2="151.8" />
+      <line x1="256.0" y1="102.0" x2="128.9" y2="114.8" />
+      <line x1="256.0" y1="102.0" x2="383.1" y2="114.8" />
+      <line x1="256" y1="256" x2="427.5" y2="157.0" />
+      <line x1="346.1" y1="204.0" x2="292.3" y2="110.5" />
+      <line x1="346.1" y1="204.0" x2="400.2" y2="297.3" />
+      <line x1="389.4" y1="179.0" x2="314.7" y2="75.3" />
+      <line x1="389.4" y1="179.0" x2="441.8" y2="295.5" />
+      <line x1="256" y1="256" x2="427.5" y2="355.0" />
+      <line x1="346.1" y1="308.0" x2="400.2" y2="214.7" />
+      <line x1="346.1" y1="308.0" x2="292.3" y2="401.5" />
+      <line x1="389.4" y1="333.0" x2="441.8" y2="216.5" />
+      <line x1="389.4" y1="333.0" x2="314.7" y2="436.7" />
+      <line x1="256" y1="256" x2="256.0" y2="454.0" />
+      <line x1="256.0" y1="360.0" x2="363.9" y2="360.2" />
+      <line x1="256.0" y1="360.0" x2="148.1" y2="360.2" />
+      <line x1="256.0" y1="410.0" x2="383.1" y2="397.2" />
+      <line x1="256.0" y1="410.0" x2="128.9" y2="397.2" />
+      <line x1="256" y1="256" x2="84.5" y2="355.0" />
+      <line x1="165.9" y1="308.0" x2="219.7" y2="401.5" />
+      <line x1="165.9" y1="308.0" x2="111.8" y2="214.7" />
+      <line x1="122.6" y1="333.0" x2="197.3" y2="436.7" />
+      <line x1="122.6" y1="333.0" x2="70.2" y2="216.5" />
+      <line x1="256" y1="256" x2="84.5" y2="157.0" />
+      <line x1="165.9" y1="204.0" x2="111.8" y2="297.3" />
+      <line x1="165.9" y1="204.0" x2="219.7" y2="110.5" />
+      <line x1="122.6" y1="179.0" x2="70.2" y2="295.5" />
+      <line x1="122.6" y1="179.0" x2="197.3" y2="75.3" />
+      <circle cx="355.0" cy="84.5" r="7" fill="#D9F1FF" stroke="none" />
+      <circle cx="454.0" cy="256.0" r="7" fill="#D9F1FF" stroke="none" />
+      <circle cx="355.0" cy="427.5" r="7" fill="#D9F1FF" stroke="none" />
+      <circle cx="157.0" cy="427.5" r="7" fill="#D9F1FF" stroke="none" />
+      <circle cx="58.0" cy="256.0" r="7" fill="#D9F1FF" stroke="none" />
+      <circle cx="157.0" cy="84.5" r="7" fill="#D9F1FF" stroke="none" />
+  </g>
+  <circle cx="256" cy="256" r="76" fill="#0A1128"/>
+  <circle cx="256" cy="256" r="76" fill="none" stroke="#D9F1FF" stroke-opacity="0.28" stroke-width="4"/>
+  <path d="M256 206 C 276 236 294 258 291 282 C 288 304 274 318 256 318 C 238 318 224 304 221 282 C 219 264 229 252 240 240 C 244 254 251 256 253 234 C 254 222 255 214 256 206 Z" fill="#FFB347"/>
+  <path d="M256 264 C 266 278 271 290 266 302 C 261 311 251 311 246 302 C 241 291 246 282 253 272 C 255 268 255 266 256 264 Z" fill="#FFF1CF"/>
+</svg>
