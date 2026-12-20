@@ -143,7 +143,7 @@ export function TopBar({
                 <li><span className="tag tag-live">{forecastSource}</span> {forecastSource === 'LIVE' ? 'Live Open-Meteo call via AWS Lambda' : `Saved Open-Meteo forecast (${fmtFetched(fc.fetched_at)})`}</li>
                 <li><span className="tag tag-syn">{DATA_LABELS.farmers}</span> 16 Hisar &amp; 14 Ganganagar demo plots</li>
                 <li><span className="tag tag-prov">PROVISIONAL</span> Frost thresholds await ICAR/KVK field calibration</li>
-                <li><span className="tag tag-aws">{API_ON ? 'AWS WIRED' : 'LOCAL MIRROR'}</span> {API_ON ? 'Bedrock Strands + Polly active' : 'Deterministic TS mirror + simulated voice'}</li>
+                <li><span className="tag tag-aws">{API_ON ? 'AWS WIRED' : 'LOCAL MIRROR'}</span> {API_ON ? 'Live API path set · Bedrock and Polly used per call' : 'Deterministic TS mirror + simulated voice'}</li>
               </ul>
             </div>
           ) : null}
