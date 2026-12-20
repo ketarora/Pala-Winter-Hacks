@@ -31,7 +31,8 @@ All thresholds are PROVISIONAL (badge shown in the UI). No chemical name or dose
 ## Controls
 
 - Click / tap a field → field card. Drag to orbit. Keys `1` `2` `3` → camera presets.
-- Night ribbon (or ← → keys): scrub 6 pm → 8 am; frost grows and recedes per field.
+- Night ribbon (or ← → keys): scrub 6 pm → 8 am. Frost grows and recedes per field, and the sky, moon,
+  stars and lights all follow the hour (dusk fire in the west, sunrise in the east).
 - Cold-night slider (−12…+2 °C) + "Clear & calm night" + "Cold-wave what-if" (−10 °C, clear): SCENARIO.
 - "Send advisory" → phone simulator with Hindi message + voice. "Under the hood" → trace, sources, guard test.
 - "Time machine" → pick a night of the Jan 2006 ERA5 replay (HINDCAST).

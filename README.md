@@ -250,7 +250,7 @@ If a preview proxy fronts the dev server, allow its hostname for that process on
 | Input | What happens |
 |---|---|
 | Click / tap a field | field card: verdict, canopy estimate, thresholds, risk start, reasons |
-| Night ribbon, or `←` `→` | scrub 18:00 → 08:00; frost grows and recedes per field |
+| Night ribbon, or `←` `→` | scrub 18:00 → 08:00; frost grows per field, the moon crosses the sky, stars turn and the horizon warms at dusk and dawn |
 | Cold slider (−12…+2 °C), "Clear & calm night", "Cold-wave what-if" | re-assess every field as a SCENARIO |
 | Send advisory | Hindi message → phone simulator + voice + packet animation to the farmer's house |
 | Under the hood → Test the guard | feeds a dose-containing message through the guard; shows the block and the template |
