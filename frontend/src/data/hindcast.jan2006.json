@@ -1,0 +1,3655 @@
+{
+ "source": "Open-Meteo archive (ERA5 reanalysis, ~25 km, hourly)",
+ "kind": "HINDCAST",
+ "assumptions": {
+  "sowing_month_day": {
+   "mustard": [
+    10,
+    20
+   ],
+   "gram": [
+    11,
+    1
+   ],
+   "potato": [
+    11,
+    1
+   ],
+   "wheat": [
+    11,
+    15
+   ]
+  },
+  "thresholds": "PROVISIONAL (crops.json)",
+  "broadcast_baseline_c": "illustrative: any night with min air temp <= 4.0 C; NOT an IMD criterion"
+ },
+ "highlight": [
+  "2006-01-08",
+  "2006-01-15"
+ ],
+ "nights_assessed": 92,
+ "broadcast_style_alert_nights": 4,
+ "per_crop": {
+  "mustard": {
+   "RED": 0,
+   "AMBER": 4,
+   "GREEN": 88,
+   "alerts": 4
+  },
+  "gram": {
+   "RED": 2,
+   "AMBER": 2,
+   "GREEN": 88,
+   "alerts": 4
+  },
+  "potato": {
+   "RED": 0,
+   "AMBER": 3,
+   "GREEN": 89,
+   "alerts": 3
+  },
+  "wheat": {
+   "RED": 0,
+   "AMBER": 0,
+   "GREEN": 92,
+   "alerts": 0
+  }
+ },
+ "nights": [
+  {
+   "date": "2005-11-15",
+   "min_air_c": 14.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 13.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-16",
+   "min_air_c": 13.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.3,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.3,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.3,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 12.3,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-17",
+   "min_air_c": 12.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-18",
+   "min_air_c": 11.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.67,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.67,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.67,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.67,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-19",
+   "min_air_c": 13.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-20",
+   "min_air_c": 12.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-21",
+   "min_air_c": 12.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-22",
+   "min_air_c": 13.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 12.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 12.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-23",
+   "min_air_c": 12.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-24",
+   "min_air_c": 11.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.03,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.03,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 10.03,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.03,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-25",
+   "min_air_c": 11.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.77,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.77,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.77,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.77,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-26",
+   "min_air_c": 12.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.46,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.46,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.46,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.46,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-27",
+   "min_air_c": 14.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-28",
+   "min_air_c": 13.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.74,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.74,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 11.74,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.74,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-29",
+   "min_air_c": 10.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 9.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-11-30",
+   "min_air_c": 7.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-01",
+   "min_air_c": 6.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-02",
+   "min_air_c": 5.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.26,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-03",
+   "min_air_c": 6.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.37,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.37,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 5.37,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.37,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-04",
+   "min_air_c": 8.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-05",
+   "min_air_c": 7.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.14,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.14,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 6.14,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.14,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-06",
+   "min_air_c": 9.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.82,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.82,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.82,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.82,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-07",
+   "min_air_c": 8.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-08",
+   "min_air_c": 8.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 7.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-09",
+   "min_air_c": 9.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 8.44,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 8.44,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 8.44,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 8.44,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-10",
+   "min_air_c": 6.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-11",
+   "min_air_c": 6.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.79,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.79,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.79,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.79,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-12",
+   "min_air_c": 5.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-13",
+   "min_air_c": 5.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-14",
+   "min_air_c": 6.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-15",
+   "min_air_c": 5.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.0,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-16",
+   "min_air_c": 5.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "vegetative",
+     "min_canopy_c": 4.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-17",
+   "min_air_c": 5.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.07,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.07,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 4.07,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.07,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-18",
+   "min_air_c": 5.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 3.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 3.71,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-19",
+   "min_air_c": 5.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.96,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.96,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 3.96,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 3.96,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-20",
+   "min_air_c": 6.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.81,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.81,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.81,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.81,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-21",
+   "min_air_c": 6.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.63,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-22",
+   "min_air_c": 8.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-23",
+   "min_air_c": 7.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.75,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.75,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 6.75,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.75,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-24",
+   "min_air_c": 6.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.87,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.87,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.87,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.87,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-25",
+   "min_air_c": 6.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-26",
+   "min_air_c": 8.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 8.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 8.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 8.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 8.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-27",
+   "min_air_c": 8.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-28",
+   "min_air_c": 7.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 6.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.85,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-29",
+   "min_air_c": 7.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.6,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-30",
+   "min_air_c": 9.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 8.15,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 8.15,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 8.15,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 8.15,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2005-12-31",
+   "min_air_c": 12.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 11.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 11.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 11.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-01",
+   "min_air_c": 13.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 12.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 12.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 12.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 12.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-02",
+   "min_air_c": 9.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.62,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.62,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.62,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.62,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-03",
+   "min_air_c": 5.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-04",
+   "min_air_c": 4.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 3.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 3.92,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-05",
+   "min_air_c": 3.4,
+   "broadcast_style_alert": true,
+   "crops": {
+    "mustard": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 2.04,
+     "first_risk_hour": "2006-01-06T05:00",
+     "alert": true,
+     "why": "first alert for this risk"
+    },
+    "gram": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 2.04,
+     "first_risk_hour": "2006-01-06T05:00",
+     "alert": true,
+     "why": "first alert for this risk"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 2.04,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 2.04,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-06",
+   "min_air_c": 2.2,
+   "broadcast_style_alert": true,
+   "crops": {
+    "mustard": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 0.98,
+     "first_risk_hour": "2006-01-07T04:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "gram": {
+     "level": "RED",
+     "stage": "flowering",
+     "min_canopy_c": 0.98,
+     "first_risk_hour": "2006-01-07T04:00",
+     "alert": true,
+     "why": "escalation"
+    },
+    "potato": {
+     "level": "AMBER",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 0.98,
+     "first_risk_hour": "2006-01-07T06:00",
+     "alert": true,
+     "why": "first alert for this risk"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 0.98,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-07",
+   "min_air_c": 1.1,
+   "broadcast_style_alert": true,
+   "crops": {
+    "mustard": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 0.88,
+     "first_risk_hour": "2006-01-08T01:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "gram": {
+     "level": "RED",
+     "stage": "flowering",
+     "min_canopy_c": 0.88,
+     "first_risk_hour": "2006-01-08T01:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "potato": {
+     "level": "AMBER",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 0.88,
+     "first_risk_hour": "2006-01-08T03:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 0.88,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-08",
+   "min_air_c": 1.9,
+   "broadcast_style_alert": true,
+   "crops": {
+    "mustard": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 1.28,
+     "first_risk_hour": "2006-01-09T03:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "gram": {
+     "level": "AMBER",
+     "stage": "flowering",
+     "min_canopy_c": 1.28,
+     "first_risk_hour": "2006-01-09T03:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "potato": {
+     "level": "AMBER",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 1.28,
+     "first_risk_hour": "2006-01-09T05:00",
+     "alert": true,
+     "why": "cooldown elapsed"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 1.28,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-09",
+   "min_air_c": 7.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.5,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-10",
+   "min_air_c": 4.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 3.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 3.69,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-11",
+   "min_air_c": 5.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 4.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.33,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-12",
+   "min_air_c": 6.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.27,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.27,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.27,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.27,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-13",
+   "min_air_c": 7.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 6.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.47,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-14",
+   "min_air_c": 11.0,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.98,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 10.98,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 10.98,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.98,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-15",
+   "min_air_c": 13.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 13.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-16",
+   "min_air_c": 13.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 13.58,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 13.58,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 13.58,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 13.58,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-17",
+   "min_air_c": 11.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 11.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 11.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.29,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-18",
+   "min_air_c": 9.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.17,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.17,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.17,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.17,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-19",
+   "min_air_c": 8.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 7.23,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.23,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.23,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.23,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-20",
+   "min_air_c": 8.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 6.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 6.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 6.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 6.97,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-21",
+   "min_air_c": 9.9,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.65,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.65,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.65,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.65,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-22",
+   "min_air_c": 5.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 3.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 3.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 3.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 3.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-23",
+   "min_air_c": 6.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 4.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 4.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.86,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-24",
+   "min_air_c": 6.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 4.76,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 4.76,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 4.76,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 4.76,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-25",
+   "min_air_c": 6.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 5.56,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.56,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.56,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.56,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-26",
+   "min_air_c": 6.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 5.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 5.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 5.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 5.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-27",
+   "min_air_c": 8.1,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 7.11,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 7.11,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 7.11,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 7.11,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-28",
+   "min_air_c": 9.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.35,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.35,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.35,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.35,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-29",
+   "min_air_c": 9.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.39,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.39,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.39,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.39,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-30",
+   "min_air_c": 9.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.31,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "flowering",
+     "min_canopy_c": 9.31,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.31,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 9.31,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-01-31",
+   "min_air_c": 12.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 12.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 12.13,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-01",
+   "min_air_c": 11.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 10.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.32,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-02",
+   "min_air_c": 11.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 10.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 10.61,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-03",
+   "min_air_c": 12.4,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.59,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.59,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 11.59,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "tillering",
+     "min_canopy_c": 11.59,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-04",
+   "min_air_c": 11.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.19,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.19,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 10.19,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 10.19,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-05",
+   "min_air_c": 10.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.45,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 9.45,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 9.45,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 9.45,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-06",
+   "min_air_c": 11.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 10.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 10.9,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-07",
+   "min_air_c": 13.7,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.4,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.4,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 12.4,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 12.4,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-08",
+   "min_air_c": 12.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.01,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.01,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 11.01,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 11.01,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-09",
+   "min_air_c": 12.6,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "tuber_bulking",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 11.54,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-10",
+   "min_air_c": 11.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 10.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "past_last_stage",
+     "min_canopy_c": 10.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 10.94,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-11",
+   "min_air_c": 12.5,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 11.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "past_last_stage",
+     "min_canopy_c": 11.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 11.18,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-12",
+   "min_air_c": 13.8,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.51,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 12.51,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "past_last_stage",
+     "min_canopy_c": 12.51,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 12.51,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-13",
+   "min_air_c": 15.2,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 14.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 14.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "past_last_stage",
+     "min_canopy_c": 14.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 14.1,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  },
+  {
+   "date": "2006-02-14",
+   "min_air_c": 15.3,
+   "broadcast_style_alert": false,
+   "crops": {
+    "mustard": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 13.49,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "gram": {
+     "level": "GREEN",
+     "stage": "podding",
+     "min_canopy_c": 13.49,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "potato": {
+     "level": "GREEN",
+     "stage": "past_last_stage",
+     "min_canopy_c": 13.49,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    },
+    "wheat": {
+     "level": "GREEN",
+     "stage": "heading",
+     "min_canopy_c": 13.49,
+     "first_risk_hour": null,
+     "alert": false,
+     "why": "quiet: no risk for this crop at this stage"
+    }
+   }
+  }
+ ],
+ "lat": 29.15,
+ "lon": 75.72,
+ "range": [
+  "2005-11-15",
+  "2006-02-15"
+ ],
+ "note": "Lok Sabha answer 20.02.2006 reports cold-wave damage to mustard/gram in Haryana in the 2nd week of Jan 2006"
+}
