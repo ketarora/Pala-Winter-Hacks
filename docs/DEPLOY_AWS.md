@@ -1,69 +1,80 @@
-# Deploy Pala on AWS — step by step
+# Deploy Pala live — step by step
 
-Region: **ap-south-1 (Mumbai)** everywhere unless you have a reason to change it.
-Cost guardrail: create a monthly budget alert of **$5** in Billing → Budgets **before** you create
-anything. Everything below fits inside the free tier for a hackathon.
+Do it in this order:
 
-What is already in the repo: the frost engine, action rules, guard, playbook, tests, saved forecast,
-hindcast, the three Lambda handlers (`backend/handlers/`), the SAM template (`template.yaml`, which also
-creates the daily 16:00 IST schedule) and the front end that calls the API when built with
-`VITE_API_BASE`. What you add here: the AWS resources in your account, the static hosting and the
-model id. The API contract is fixed in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+1. **Part A — AWS backend** (API Gateway, three Lambdas, DynamoDB, Bedrock, Polly).
+2. **Part B — front end on Render** (needs the API URL from Part A).
+3. **Part C — allow the Render URL in CORS**, then test the live link.
 
-The handlers are tested locally without an AWS account: `cd backend && python -m pytest` (37 tests).
+Region: **ap-south-1 (Mumbai)** everywhere. Cost guardrail: Billing → Budgets → monthly budget of
+**$5** with an email alert. For a hackathon the stack fits inside the free tier except Bedrock
+(pay per token, a few cents for demo traffic).
+
+Commands below are for Git Bash, WSL, macOS or Linux. On Windows PowerShell use `curl.exe` and
+single-quoted JSON, or run the same commands in Git Bash.
 
 ---
 
-## 0. Tools
+## Part A — AWS backend
+
+### A0. What you need
 
 ```bash
-aws --version          # AWS CLI v2, logged in: aws sts get-caller-identity
-sam --version          # AWS SAM CLI
-python3 --version      # 3.12 (Lambda runtime is python3.12)
-node --version         # 20 or newer for the front end
+aws --version          # AWS CLI v2
+sam --version          # AWS SAM CLI (install: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
+python3 --version      # 3.11 or newer (tests only; Lambda runs python3.12)
+node --version         # 18 or newer
 ```
 
----
-
-## 1. DynamoDB table (alert state)
-
-Console: DynamoDB → Create table → name `pala_alert_state`, partition key `field_id` (String),
-capacity **On-demand**. That is all.
-
-Or CLI:
+Use an AWS account (or IAM user) with administrator rights, then:
 
 ```bash
-aws dynamodb create-table --table-name pala_alert_state \
-  --attribute-definitions AttributeName=field_id,AttributeType=S \
-  --key-schema AttributeName=field_id,KeyType=HASH \
-  --billing-mode PAY_PER_REQUEST --region ap-south-1
+aws configure          # paste access key, secret, region ap-south-1, output json
+aws sts get-caller-identity
 ```
 
-One item per field: `field_id`, `last_level`, `last_alert_at` (ISO), `night`. The restraint rule
-reads it before sending; a what-if request (`scenario_applied: true`) never writes to it.
+The second command must print your account id. Everything below creates real, billable AWS resources
+in that account.
 
----
+Get the repo (if you do not have it yet):
 
-## 2. Amazon Bedrock model access
+```bash
+git clone https://github.com/ketarora/Pala-Winter-Hacks.git
+cd Pala-Winter-Hacks
+```
 
-1. Bedrock console (in **ap-south-1**) → **Model access** → request access to one text model that
-   is offered in your account. Do not guess the id.
-2. Open **Playground**, pick the model, send "नमस्ते". Confirm it answers.
-3. Copy the **exact model id or inference-profile id** the console shows. In Mumbai many models
-   need a cross-region inference profile id (it often starts with `apac.`). Use exactly that string.
+### A1. Amazon Bedrock model access (do this first)
 
-You will pass it to SAM as `BedrockModelId=...` and it becomes the `BEDROCK_MODEL_ID` env var.
-Never hard-code it, never commit it.
+Bedrock needs a one-time console opt-in. API keys cannot do it.
 
----
+1. Open the AWS console, set the region to **Mumbai (ap-south-1)**.
+2. Amazon Bedrock → **Model access** → **Modify model access** (or **Enable specific models**).
+3. Enable one text model offered in Mumbai, for example **Amazon Nova Lite** (it supports the
+   Converse API that the handler uses). Wait until its status is **Access granted**.
+4. Open **Playground** → Chat → select that model → send `नमस्ते`. Confirm it answers.
+5. Copy the **exact model ID or inference-profile ID** the console shows. In Mumbai this is often
+   an inference profile, so the ID starts with `apac.` (for example `apac.amazon.nova-lite-v1:0`).
+   Use exactly that string.
 
-## 3. Amazon Polly (Hindi voice)
+CLI to see what your account can use:
 
-Console → Polly → try voice **Kajal** (neural, `hi-IN`) with the text
-`शाम को खेत में हल्की सिंचाई करें।` → listen. If Kajal is not offered in your region, use **Aditi**
-(standard). Put the voice and engine in env vars: `POLLY_VOICE=Kajal`, `POLLY_ENGINE=neural`.
+```bash
+aws bedrock list-inference-profiles --region ap-south-1 --type-equals SYSTEM_DEFINED \
+  --query "inferenceProfileSummaries[?status=='ACTIVE'].inferenceProfileId" --output table
 
-CLI check:
+aws bedrock list-foundation-models --region ap-south-1 \
+  --query "modelSummaries[].modelId" --output table
+```
+
+You pass the ID to SAM as `BedrockModelId` in step A3. Never commit it.
+
+**If Bedrock does not work in time:** pass `BedrockModelId=none`. The advisory still answers with
+the fixed Hindi template (`source: template_fallback`, `problems: ["model unavailable"]`). Assess
+and voice do not depend on Bedrock.
+
+### A2. Amazon Polly (Hindi voice)
+
+Test the voice your account will use:
 
 ```bash
 aws polly synthesize-speech --engine neural --voice-id Kajal \
@@ -71,290 +82,259 @@ aws polly synthesize-speech --engine neural --voice-id Kajal \
   --region ap-south-1 kajal-test.mp3
 ```
 
----
+Open `kajal-test.mp3` and listen. Then delete it. The voice Lambda already tries **Kajal / neural**
+first and **Aditi / standard** second, so you do not have to change anything. No credentials are
+needed in the app: Lambda gets permission from its IAM role.
 
-## 4. The Lambda handlers (in the repo)
+### A3. Deploy the stack with AWS SAM
 
-`backend/handlers/` holds three thin handlers; the logic lives in `backend/pala/`. `backend/data/` holds
-the copies of the data files that `sam build` bundles into the Lambda (a test fails if they drift from
-`data/`). What each handler does:
-
-```
-backend/
-  handlers/
-    __init__.py
-    common.py      JSON responses, CORS headers, forecast fetch (3 s timeout, CACHED fallback)
-    assess.py      handler(event, context)
-    advisory.py    handler(event, context)
-    voice.py       handler(event, context)
-  requirements.txt      strands-agents
-```
-
-What each handler must do (the contract is in `docs/ARCHITECTURE.md`):
-
-**`assess.py`**
-1. Read `village_id`, optional `scenario {delta_c, clear_calm}`, optional `commit`.
-2. Find the village in `data/villages.seed.json` (or `GET /api/villages` reads the same file).
-3. Fetch the hourly forecast from Open-Meteo (`temperature_2m, relative_humidity_2m, cloud_cover,
-   wind_speed_10m`, `timezone=Asia/Kolkata`, `forecast_days=2`, 3 s timeout). On failure or timeout
-   load `data/forecast.cache.json` and set `forecast.source = "CACHED"`.
-4. `night = engine.night_window(hours, night_date)` for **one** night only.
-5. If scenario: `hours = engine.apply_scenario(...)`, set `scenario_applied: true`.
-6. For each field: `a = engine.assess_field(crop, sowing_date, night_date, hours, now=<current IST>)`.
-   `should_alert` uses the DynamoDB item for `field_id`; write the item only when `send` is true,
-   the scenario is not applied, or `commit` is true.
-7. Return `fields`, `summary {red, amber, green, alerts_to_send, left_undisturbed}` and `trace`.
-
-**`advisory.py`**
-1. Read `assessment` (or recompute it), field, village.
-2. `allowed = actions.default_actions(level, stage, water, canal_turn_tonight)`.
-3. Ask the Strands agent (`strands-agents` + Bedrock, model from `BEDROCK_MODEL_ID`) with the
-   system prompt in `docs/PLAYBOOK_AND_GUARDRAILS.md`, the assessment JSON, the allowed ids and the
-   playbook lines. Require JSON `{action_ids, message_hi}`.
-4. `result = guard.safe_or_fallback(output, farmer, crop_hi, level, first_risk_hour, allowed)`.
-5. If Bedrock fails or returns junk → `guard.safe_or_fallback({"action_ids": None, ...})` returns the
-   fixed Hindi template (`source: template_fallback`). The demo never breaks.
-6. `adversarial=1` on the query string → skip the model and pass a fixed dose-containing message
-   through the guard to prove the block, then return the template.
-
-**`voice.py`**
-1. Read `text_hi`. `boto3.client("polly").synthesize_speech(Text=text, VoiceId=os.environ["POLLY_VOICE"],
-   Engine=os.environ.get("POLLY_ENGINE", "neural"), OutputFormat="mp3", LanguageCode="hi-IN")`.
-2. Return `{audio_base64, mime: "audio/mpeg", voice, label: "LIVE"}`. If Polly fails, return
-   `{label: "CACHED"}` with one of the pre-generated MP3s.
-
-> Packaging tip: `strands-agents` is a normal pip package; SAM installs `requirements.txt` into the
-> bundle when `CodeUri` is `backend/`. If the bundle gets too big (over 250 MB unzipped), move the
-> agent call to a second function or take the documented fallback: agent runs locally, engine +
-> Polly + DynamoDB stay on Lambda. Say which one you did in the README and the video.
-
-Add `backend/requirements.txt`:
-
-```
-strands-agents
-```
-
----
-
-## 5. `template.yaml` at the repo root (in the repo)
-
-The real template is the file at the repo root. Compared with the short sketch below it sets
-`ALERT_TABLE: !Ref AlertTable`, adds `DailySchedule` (EventBridge Scheduler, 16:00 IST) and its
-`SchedulerRole`, and takes `BedrockModelId` with the default `none` (no model = template fallback only).
-The sketch shows the moving parts:
-
-```yaml
-AWSTemplateFormatVersion: '2010-09-09'
-Transform: AWS::Serverless-2016-10-31
-Description: Pala API - frost engine, advisory agent, Hindi voice (ap-south-1)
-
-Globals:
-  Function:
-    Runtime: python3.12
-    Timeout: 20
-    MemorySize: 256
-    Environment:
-      Variables:
-        BEDROCK_MODEL_ID: !Ref BedrockModelId
-        ALERT_TABLE: !Ref AlertTableName
-        POLLY_VOICE: Kajal
-        POLLY_ENGINE: neural
-        ALLOWED_ORIGIN: !Ref AllowedOrigin
-
-Parameters:
-  BedrockModelId:
-    Type: String
-    Description: Exact model id or inference-profile id from the Bedrock console
-  AllowedOrigin:
-    Type: String
-    Default: http://localhost:3000
-
-Resources:
-  AlertTable:
-    Type: AWS::DynamoDB::Table
-    Properties:
-      TableName: pala_alert_state
-      BillingMode: PAY_PER_REQUEST
-      AttributeDefinitions:
-        - { AttributeName: field_id, AttributeType: S }
-      KeySchema:
-        - { AttributeName: field_id, KeyType: HASH }
-
-  HttpApi:
-    Type: AWS::Serverless::HttpApi
-    Properties:
-      CorsConfiguration:
-        AllowOrigins: [!Ref AllowedOrigin]
-        AllowMethods: [GET, POST, OPTIONS]
-        AllowHeaders: [content-type]
-
-  AssessFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: backend/
-      Handler: handlers.assess.handler
-      Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref AlertTable }
-      Events:
-        Assess:
-          Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /api/assess, Method: POST }
-        Villages:
-          Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /api/villages, Method: GET }
-
-  AdvisoryFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: backend/
-      Handler: handlers.advisory.handler
-      Policies:
-        - Statement:
-            - Effect: Allow
-              Action: [bedrock:InvokeModel]
-              Resource: "*"          # narrow to your model / inference-profile ARN later
-      Events:
-        Advisory:
-          Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /api/advisory, Method: POST }
-
-  VoiceFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: backend/
-      Handler: handlers.voice.handler
-      Policies:
-        - Statement:
-            - Effect: Allow
-              Action: [polly:SynthesizeSpeech]
-              Resource: "*"
-      Events:
-        Voice:
-          Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /api/voice, Method: POST }
-
-Outputs:
-  ApiUrl:
-    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
-```
-
-`ALERT_TABLE` above is the fixed table name; the DynamoDB policy needs the real table reference,
-so if you prefer the generated name, add `ALERT_TABLE: !Ref AlertTable` under that function's own
-`Environment` block and keep the `DynamoDBCrudPolicy` as written.
-
----
-
-## 6. Deploy the API
+From the repo root:
 
 ```bash
-cd backend && python -m pytest -q          # 20 passed before you ship
+cd backend && python3 -m pytest -q    # expect: 37 passed (on Windows use `python` or `py -3`)
 cd ..
-sam validate
+sam validate --region ap-south-1
 sam build
 sam deploy --guided
-#   Stack name: pala
-#   Region: ap-south-1
-#   Parameter BedrockModelId: <the exact id from step 2>
-#   Parameter AllowedOrigin: http://localhost:3000
-#   Allow SAM CLI IAM role creation: Y
-#   PalaApi... Authorizer: N
-#   Save arguments to samconfig.toml: Y
 ```
 
-The output `ApiUrl` is your base URL. Smoke-test it:
+Answer the prompts like this:
+
+| Prompt | Answer |
+|---|---|
+| Stack Name | `pala` |
+| AWS Region | `ap-south-1` |
+| Parameter BedrockModelId | the exact ID from A1, or `none` |
+| Parameter AllowedOrigin | `http://localhost:3000` (you add the Render URL in Part C) |
+| Create managed S3 bucket? (if asked) | `Y` |
+| Confirm changes before deploy | `N` |
+| Allow SAM CLI IAM role creation | `Y` |
+| Disable rollback | `N` |
+| `... may not have authorization defined, Is this okay?` | `Y` (the API is public by design) |
+| Save arguments to configuration file | `Y` |
+| SAM configuration file / environment | press Enter for the defaults |
+
+The first deploy takes about 5–10 minutes. The stack creates:
+
+- HTTP API with routes `GET /api/villages`, `POST /api/assess`, `POST /api/advisory`, `POST /api/voice`
+- three Lambdas (`AssessFunction`, `AdvisoryFunction`, `VoiceFunction`; python3.12, 512 MB, 25 s)
+- DynamoDB table `pala_alert_state` (on-demand; the restraint rule stores last level and time)
+- EventBridge schedule `pala-daily-1600-ist` (daily 16:00 IST, runs assess for all villages and commits state)
+
+**Do not create the DynamoDB table by hand.** The template creates it, and the deploy fails if a
+table with the same name already exists.
+
+At the end, the **Outputs** show `ApiUrl`, for example
+`https://abc123xyz.execute-api.ap-south-1.amazonaws.com`. Copy it. Do not add a trailing slash.
+
+### A4. Smoke-test the API with curl
 
 ```bash
-API=https://<api-id>.execute-api.ap-south-1.amazonaws.com
-
-# villages
-curl -s "$API/api/villages" | head -c 400
-
-# tonight, real forecast
-curl -s -X POST "$API/api/assess" -H 'content-type: application/json' \
-  -d '{"village_id":"v-hisar"}' | python3 -m json.tool | head -40
-
-# what-if cold wave (should NOT write alert state)
-curl -s -X POST "$API/api/assess" -H 'content-type: application/json' \
-  -d '{"village_id":"v-hisar","scenario":{"delta_c":-10,"clear_calm":true}}' | python3 -m json.tool | tail -20
-
-# advisory for a RED field (use a field id from the previous response)
-curl -s -X POST "$API/api/advisory" -H 'content-type: application/json' \
-  -d '{"village_id":"v-hisar","field_id":"f01","assessment":{...}}'
-
-# guard proof
-curl -s -X POST "$API/api/advisory?adversarial=1" -H 'content-type: application/json' \
-  -d '{"village_id":"v-hisar","field_id":"f01","assessment":{...}}'
-
-# voice
-curl -s -X POST "$API/api/voice" -H 'content-type: application/json' \
-  -d '{"text_hi":"शाम को खेत में हल्की सिंचाई करें।"}' | head -c 200
+API=https://abc123xyz.execute-api.ap-south-1.amazonaws.com     # your ApiUrl
 ```
 
-Check CloudWatch logs for the first call (`sam logs -n AdvisoryFunction --stack-name pala --tail`).
+**1. Villages**
+
+```bash
+curl -s "$API/api/villages" | head -c 300
+```
+
+Expect JSON that starts with `{"labels": {"farmers": "SYNTHETIC"}, "villages": ...}`.
+
+**2. Tonight, real forecast**
+
+```bash
+curl -s -X POST "$API/api/assess" -H 'content-type: application/json' \
+  -d '{"village_id":"v-hisar"}' | python3 -m json.tool | head -30
+```
+
+Expect HTTP 200 and `"source": "LIVE"` (or `CACHED` if Open-Meteo timed out). `summary` lists
+`red`, `amber`, `green`, `alerts_to_send`, `left_undisturbed`. On a mild night the right answer is
+**0 alerts** — that is the product working.
+
+**3. Cold-wave what-if** (must not write alert state)
+
+```bash
+curl -s -X POST "$API/api/assess" -H 'content-type: application/json' \
+  -d '{"village_id":"v-hisar","scenario":{"delta_c":-10,"clear_calm":true}}' \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['scenario_applied'], d['summary'])"
+```
+
+Expect `True` and `'alerts_to_send': 14, 'left_undisturbed': 2` on a fresh alert state (the two
+GREEN wheat fields stay quiet; numbers can differ if real alerts were already sent for tonight).
+
+**4. Advisory for a RED field**
+
+```bash
+curl -s -X POST "$API/api/advisory" -H 'content-type: application/json' \
+  -d '{"village_id":"v-hisar","field_id":"f01","assessment":{"level":"RED","crop":"mustard","stage":"flowering","first_risk_hour":"21:00"}}' \
+  | python3 -m json.tool
+```
+
+Expect HTTP 200 with `action_ids`, a Hindi `message_hi`, and `guard`. Read `source`:
+
+- `"source": "agent"` → Bedrock wrote the message and the guard passed it.
+- `"source": "template_fallback"` with `"problems": ["model unavailable"]` → the model did not
+  answer (wrong ID, access not enabled, or model does not support Converse). Pala still sent the
+  safe fixed message. Check the ID and step A1.
+- `"guard": "blocked"` with `"source": "template_fallback"` → the model wrote something unsafe
+  (chemical, dose, link, unknown action) and the guard replaced it. That is the guard working.
+
+**5. Guard self-test**
+
+```bash
+curl -s -X POST "$API/api/advisory?adversarial=1" -H 'content-type: application/json' \
+  -d '{"village_id":"v-hisar","field_id":"f01","assessment":{"level":"RED","crop":"mustard","stage":"flowering","first_risk_hour":"21:00"}}' \
+  | python3 -m json.tool
+```
+
+Expect `"adversarial": true`, `"guard": "blocked"`, a `blocked_sample` that contains
+`2 ग्राम थायोरिया`, and a clean template in `message_hi` that does not contain `थायो`.
+
+**6. Voice**
+
+```bash
+curl -s -X POST "$API/api/voice" -H 'content-type: application/json' \
+  -d '{"text_hi":"शाम को खेत में हल्की सिंचाई करें।"}' -o voice.json
+python3 -c "import json,base64; d=json.load(open('voice.json')); print(d.get('label'), d.get('voice'), d.get('engine')); open('voice.mp3','wb').write(base64.b64decode(d['audio_base64'])) if d.get('audio_base64') else None"
+```
+
+Expect `LIVE Kajal neural` (or `LIVE Aditi standard`) and a playable `voice.mp3`. If it prints
+`UNAVAILABLE`, check the logs (next line). Delete `voice.json` and `voice.mp3` afterwards.
+
+**Logs** (when something returns 500 or the fallback):
+
+```bash
+sam logs -n AdvisoryFunction --stack-name pala --tail --region ap-south-1
+sam logs -n AssessFunction --stack-name pala --tail --region ap-south-1
+sam logs -n VoiceFunction --stack-name pala --tail --region ap-south-1
+```
+
+More commands (HTTP errors and edge cases) are in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
-## 7. Host the front end on AWS Amplify
+## Part B — Front end on Render (free static site, no card)
 
-Fastest (no Git connection needed):
+The front end is a static Vite build. `VITE_API_BASE` is baked into the files at build time, so set
+it in Render **before** the first build.
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. **Dashboard → New + → Static Site**.
+3. Connect the repo `ketarora/Pala-Winter-Hacks` (branch `main`).
+4. Fill the settings:
+   - **Name:** `pala` (the URL becomes `https://pala.onrender.com`, or `https://pala-xxxx.onrender.com` if the name is taken)
+   - **Root Directory:** leave empty
+   - **Build Command:** `cd frontend && npm ci && npm run build`
+   - **Publish Directory:** `frontend/dist`
+5. **Environment Variables → Add Environment Variable:**
+   - Key: `VITE_API_BASE`
+   - Value: your `ApiUrl` from A3 (for example `https://abc123xyz.execute-api.ap-south-1.amazonaws.com`; no trailing slash)
+   - Add `NODE_VERSION` = `20.11.1` only if the build log complains about the Node version.
+6. Click **Create Static Site** and wait 2–4 minutes. The log ends with `Your site is live`.
+
+Copy your site URL, for example `https://pala.onrender.com` (no trailing slash).
+
+Notes:
+
+- Free static sites do not sleep.
+- Every push to `main` rebuilds and redeploys the site.
+- If you change `VITE_API_BASE` later, press **Manual Deploy → Clear build cache & deploy**;
+  the old value stays in the built files until a rebuild.
+
+---
+
+## Part C — Allow the Render URL in CORS, then test
+
+### C1. Redeploy the stack with the Render origin
+
+The browser blocks a call from `https://pala.onrender.com` to your API unless the API allows that
+origin. The stack parameter `AllowedOrigin` takes a comma-separated list; the first value is the
+default.
+
+```bash
+sam build
+sam deploy --no-confirm-changeset --resolve-s3 \
+  --parameter-overrides BedrockModelId=<id-or-none> \
+  "AllowedOrigin=https://pala.onrender.com,http://localhost:3000"
+```
+
+Replace `BedrockModelId` with the same value you used in A3 and the URL with your real Render URL.
+This takes about 1 minute. The `ApiUrl` does not change.
+
+### C2. Check the live site
+
+1. Open the Render URL in an incognito window or on your phone. The 3D village loads. `?lite=1`
+   opens the 2D map. The forecast pill shows `CACHED` — expected: the UI does not call
+   `/api/assess`, it uses the saved forecast from 20 Dec 2026 (stated in the README).
+2. Press **Cold-wave what-if** → tap the red field → **Send advisory**. The phone shows the Hindi
+   message. Beneath it the source line is truthful:
+   - `Strands agent on Amazon Bedrock` when the API answered `source: agent`;
+   - `fixed template` when the model was unavailable or the guard blocked it;
+   - `offline template` when the API call failed (then check C1 and the browser console).
+3. Press the play button. `Amazon Polly, LIVE` means Polly answered. Browser voice (`SIMULATED`)
+   means `/api/voice` failed and the app fell back.
+4. Browser DevTools → Network → click `advisory`: it must return 200 and the response header
+   `access-control-allow-origin` must equal your Render URL exactly (`https`, no slash at the end).
+   A CORS error in the console means `AllowedOrigin` does not match; fix it and repeat C1.
+
+---
+
+## Part D — Before you submit
+
+- [ ] `cd backend && python3 -m pytest -q` → 37 passed
+- [ ] `cd frontend && npm run build` → no TypeScript errors
+- [ ] `docs/DEPLOY_AWS.md` → README has the live link and the demo video link
+- [ ] Live link opens in an incognito window on a phone; `?lite=1` works
+- [ ] `git status` is clean and no `.env`, `samconfig.toml` or `voice.json` is committed
+- [ ] After the event: `sam delete --stack-name pala --region ap-south-1` removes the stack
+      (Lambdas, API, table, schedule). Keep the Render site or delete it in the Render dashboard.
+
+---
+
+## If something fails
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `sam deploy` fails: `pala_alert_state already exists` | the table was created by hand | delete that empty table in the DynamoDB console, then deploy again |
+| `sam deploy` fails: `Requires capabilities` | IAM resources | add `--capabilities CAPABILITY_IAM` (the guided flow sets it for you) |
+| Deploy fails on `SchedulerRole` or a missing permission | IAM user is not admin | use an admin user or ask the account owner for the needed permissions |
+| `/api/assess` returns `CACHED` | Open-Meteo was slow from Lambda (3 s timeout) | normal fallback; retry. The label is truthful |
+| `/api/advisory` returns `template_fallback` + `model unavailable` | wrong model ID, Bedrock access not enabled, or the model does not support Converse | repeat A1; use the exact `apac.` inference-profile ID; check `sam logs` |
+| `/api/advisory` returns 400 | level is GREEN or the field/assessment is missing | send `"level": "RED"` and a real `field_id` such as `f01` in `v-hisar` |
+| `/api/voice` returns `UNAVAILABLE` | Polly permission or voice not offered in the region | check `sam logs -n VoiceFunction`; the handler already falls back to Aditi / standard |
+| Live site uses template or browser voice | built without `VITE_API_BASE`, wrong URL, or CORS | check the Render env var, redeploy, repeat C1 |
+| Render build fails at `npm ci` | `package-lock.json` does not match `package.json` | run `npm install` in `frontend/`, commit `package-lock.json`, push |
+| `sam validate` complains about region | no default region set | `sam validate --region ap-south-1` |
+| `sam deploy` asks for confirmation | normal | press `y` (or keep `--no-confirm-changeset`) |
+
+---
+
+## Optional: host on AWS Amplify instead of Render
+
+If you prefer to keep static hosting inside AWS: build locally with the API URL, zip `dist/`, and
+upload it in the Amplify console (**Create new app → Deploy without Git**).
 
 ```bash
 cd frontend
-VITE_API_BASE="$API" npm run build
+VITE_API_BASE="https://abc123xyz.execute-api.ap-south-1.amazonaws.com" npm run build
 cd dist && zip -r ../pala-dist.zip . && cd ..
 ```
 
-Amplify console → **Create new app** → **Deploy without Git** → drag `pala-dist.zip` → wait for
-the `https://main.<id>.amplifyapp.com` link.
-
-Or connect the GitHub repo: build command `cd frontend && npm ci && npm run build`, base directory
-leave empty, output directory `frontend/dist`.
-
-Then allow your Amplify domain in CORS and redeploy the stack:
-
-```bash
-sam deploy --parameter-overrides BedrockModelId=<id> AllowedOrigin=https://main.<id>.amplifyapp.com
-```
-
-### Wire the front end to the API
-
-This is already implemented in `frontend/src/api.ts` and used by `App.tsx` and the phone simulator when
-`VITE_API_BASE` is set at build time; on any error the app falls back to the offline path. For reference,
-the three calls are:
-
-1. `POST ${VITE_API_BASE}/api/advisory` in `sendAdvisory` → use the returned `action_ids`,
-   `message_hi`, `source`, `guard`. Keep the local path as fallback and keep the label truthful
-   (`Strands agent (guard passed)` only when `source === "agent"`).
-2. `POST ${VITE_API_BASE}/api/voice` when the play button is pressed → decode `audio_base64` and play
-   it with `new Audio("data:audio/mpeg;base64," + audio_base64)`. Label it `LIVE`.
-3. Optional: `POST ${VITE_API_BASE}/api/assess` for the forecast so the badge flips to `LIVE`
-   (fall back to the local engine on error).
-
-Rebuild, zip `dist/`, upload the new zip to Amplify.
+The Amplify domain (`https://main.<id>.amplifyapp.com`) goes into `AllowedOrigin` the same way as the
+Render URL in C1. After any front-end change, rebuild the zip and upload it again.
 
 ---
 
-## 8. Make Pala speak first (EventBridge, after the demo works)
+## Reference: what already sits in the repo
 
-```bash
-aws scheduler create-schedule --name pala-daily-1600-ist --schedule-expression "cron(30 10 * * ? *)" \
-  --schedule-expression-timezone "Asia/Kolkata" --flexible-time-window Mode=OFF \
-  --target '{"Arn":"<AssessFunctionArn>","RoleArn":"<scheduler-role-with-lambda:InvokeFunction>"}'
-```
+- `backend/pala/` — frost engine, action rules, guard, playbook and crop thresholds (Python, tested).
+- `backend/handlers/` — `assess.py`, `advisory.py`, `voice.py`, `common.py` (Lambda entry points).
+- `backend/data/` — copies of the three data files bundled into the Lambda (`sam build`).
+- `backend/requirements.txt` — `strands-agents` (bundled by `sam build`).
+- `template.yaml` — the SAM template: HTTP API, three Lambdas, `AlertTable`, daily 16:00 IST
+  `DailySchedule`, outputs `ApiUrl`, `AssessFunctionArn`, `AlertTableName`.
+- `frontend/src/api.ts` — live path: `POST /api/advisory` and `POST /api/voice` when `VITE_API_BASE`
+  is set; falls back to the offline template and browser voice on any error.
 
-10:30 UTC is 16:00 IST. The handler with no `village_id` should loop over all villages and commit
-the alert state (`commit: true`). For the hackathon, a plain EventBridge rule → Lambda target is
-enough; the only change is `commit`.
-
----
-
-## 9. Before you submit
-
-- [ ] `cd backend && python -m pytest -q` → 20 passed
-- [ ] `cd frontend && npm run build` → no TypeScript errors
-- [ ] `$API/api/assess` answers with `forecast.source: "LIVE"` and the DynamoDB item appears after a real alert
-- [ ] Amplify link opens in an incognito window on a phone; `?lite=1` also works
-- [ ] No secrets in git: `git grep -n -i -E "AKIA|secret|token|password"` returns nothing sensitive
-- [ ] README has the Amplify link, the video link and real screenshots
-- [ ] `sam delete` removes the stack after the event if you do not want to keep it running (delete the
-      DynamoDB table separately if you created it by hand)
+The API contract is fixed in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
